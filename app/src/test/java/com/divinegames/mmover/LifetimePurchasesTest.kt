@@ -155,6 +155,25 @@ class LifetimePurchasesTest {
         }
     }
 
+    @Test fun testUiIsEnabledOnlyForTheTestEnvironment() {
+        assertTrue(Fixture().repo("test").isTestEnvironment)
+        assertFalse(Fixture().repo("production").isTestEnvironment)
+        assertFalse(Fixture().repo("unknown").isTestEnvironment)
+    }
+
+    @Test fun buildTypeUsesTheExpectedBackendAndTestUi() {
+        val expected = mapOf(
+            "debug" to "test",
+            "purchaseTest" to "test",
+            "reviewTest" to "test",
+            "release" to "production",
+            "reviewDiagnostic" to "production"
+        ).getValue(BuildConfig.BUILD_TYPE)
+        assertEquals(expected, BuildConfig.PURCHASE_ENVIRONMENT)
+        assertEquals(BackendPaymentUrls.apiOrigin(expected), BuildConfig.PURCHASE_BASE_URL)
+        assertEquals(expected == "test", Fixture().repo(BuildConfig.PURCHASE_ENVIRONMENT).isTestEnvironment)
+    }
+
     @Test fun deletingAccountNeedsSessionAndSeparateFreshChallenge() {
         val f = Fixture(false); val p = f.repo()
         p.requestDeletionCode()

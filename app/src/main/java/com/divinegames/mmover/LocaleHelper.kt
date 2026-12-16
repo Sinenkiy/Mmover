@@ -3,6 +3,7 @@ package com.divinegames.mmover
 import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
+import androidx.core.content.edit
 import androidx.core.os.ConfigurationCompat
 import androidx.preference.PreferenceManager
 import java.util.Locale
@@ -60,6 +61,6 @@ object LocaleHelper {
 
     private fun persistLanguage(context: Context, language: String) {
         val prefs = PreferenceManager.getDefaultSharedPreferences(context.applicationContext)
-        prefs.edit().putString(SELECTED_LANGUAGE, language).apply()
+        prefs.edit { putString(SELECTED_LANGUAGE, language) }
     }
 }

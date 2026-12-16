@@ -271,7 +271,7 @@ class MainActivity : BaseActivity() {
         listOf(binding.settingsButton, binding.backButton, binding.optionsButton, binding.removeAdsButton, binding.timerButton)
             .forEach(hints::bind)
         binding.timerButton.setOnClickListener { showSessionTimer() }
-        if (BuildConfig.PURCHASE_ENVIRONMENT == "test") {
+        if (purchases.isTestEnvironment) {
             binding.timerButton.setOnLongClickListener { showTimerAccessDiagnostics(); true }
         }
         binding.modeDescription.setOnClickListener { showCycleSettings() }
@@ -381,7 +381,7 @@ class MainActivity : BaseActivity() {
 
     /** Test-only evidence for a reported access mismatch. Never changes entitlements or logs secrets. */
     private fun recordTimerAccessAttempt(action: String, allowed: Boolean, minutes: Int) {
-        if (BuildConfig.PURCHASE_ENVIRONMENT != "test") return
+        if (!purchases.isTestEnvironment) return
         val reward = PreferenceRewardAccessStore(prefs,
             PreferenceRewardAccessStore.TIMER_DATE, PreferenceRewardAccessStore.TIMER_ENABLED).read()
         lastTimerAccessAttempt = "lastAction=$action\nlastActionAllowed=$allowed\n" +
@@ -391,7 +391,7 @@ class MainActivity : BaseActivity() {
     }
 
     private fun showTimerAccessDiagnostics() {
-        if (BuildConfig.PURCHASE_ENVIRONMENT != "test" || !canShowUi() ||
+        if (!purchases.isTestEnvironment || !canShowUi() ||
             supportFragmentManager.isStateSaved || adsController.isFullscreenShowing ||
             timerDiagnosticsDialog?.isShowing == true) return
         reviewController.cancelPending()

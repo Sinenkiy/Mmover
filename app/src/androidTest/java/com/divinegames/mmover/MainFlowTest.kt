@@ -428,8 +428,8 @@ class MainFlowTest {
         var drawListener: android.view.ViewTreeObserver.OnDrawListener? = null
         val frameCommit = Runnable { committed.countDown() }
         scenario.onFrameActivity { activity ->
-            decor = activity.window.decorView
-            val view = decor!!
+            val view = activity.window.decorView
+            decor = view
             if (android.os.Build.VERSION.SDK_INT >= 29 && view.isHardwareAccelerated) {
                 view.viewTreeObserver.registerFrameCommitCallback(frameCommit)
             } else {

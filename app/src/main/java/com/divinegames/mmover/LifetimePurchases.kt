@@ -66,6 +66,7 @@ internal class LifetimePurchases(
         errorCode = if (storageReady) null else "storage_unavailable"
     ))
     val state: StateFlow<LifetimePurchaseState> = mutable
+    val isTestEnvironment: Boolean get() = environment == "test"
     private var generation = 0
     private var running = false
     private var foreground = false

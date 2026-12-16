@@ -2,7 +2,6 @@ package com.divinegames.mmover
 
 import android.content.Context
 import android.util.AttributeSet
-import androidx.preference.Preference
 
 class MmSsSeekBarPreference @JvmOverloads constructor(
     context: Context,
@@ -19,7 +18,7 @@ class MmSsSeekBarPreference @JvmOverloads constructor(
             max = setting.maximum
             setDefaultValue(setting.defaultValue)
             updatesContinuously = true
-            summaryProvider = Preference.SummaryProvider<MmSsSeekBarPreference> {
+            summaryProvider = SummaryProvider<MmSsSeekBarPreference> {
                 CycleDurationUi.format(context, setting, it.value)
             }
         }

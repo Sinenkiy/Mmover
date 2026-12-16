@@ -39,9 +39,7 @@
         <activity
             android:name=".SplashScreenActivity"
             android:exported="true"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.App.Launcher"
-            tools:ignore="LockedOrientationActivity">
+            android:theme="@style/Theme.App.Launcher">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -50,26 +48,18 @@
 
         <activity
             android:name=".StartActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            tools:ignore="LockedOrientationActivity" />
+            android:exported="false" />
         <activity
             android:name=".MainActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            tools:ignore="LockedOrientationActivity" />
+            android:exported="false" />
         <activity
             android:name=".SettingsActivity"
             android:parentActivityName=".MainActivity"
             android:exported="false"
             android:label="@string/settings_title"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.MMover.Settings"
-            tools:ignore="LockedOrientationActivity" />
+            android:theme="@style/Theme.MMover.Settings" />
         <activity
             android:name=".InfoActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            tools:ignore="LockedOrientationActivity" />
+            android:exported="false" />
     </application>
 </manifest>

@@ -1,9 +1,9 @@
 package com.divinegames.mmover
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
+import androidx.core.content.edit
 import androidx.core.view.isInvisible
 import com.divinegames.mmover.databinding.ActivityOnboardingBinding
 
@@ -18,7 +18,7 @@ class StartActivity : BaseActivity() {
     private var showingOnboarding = false
     private var navigated = false
     private var page = 0
-    private val onboardingPrefs by lazy { getSharedPreferences("MyPrefs", Context.MODE_PRIVATE) }
+    private val onboardingPrefs by lazy { getSharedPreferences("MyPrefs", MODE_PRIVATE) }
     private val returningToMain get() = intent.getBooleanExtra(RETURN_TO_MAIN, false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,8 +48,11 @@ class StartActivity : BaseActivity() {
             } else {
                 // This is the only completion write. A replay preserves onboarding history.
                 if (!returningToMain) {
-                    onboardingPrefs.edit().putInt("lastSeenVersionCode", BuildConfig.VERSION_CODE)
-                        .remove(PAGE_KEY).remove(PAGE_VERSION_KEY).apply()
+                    onboardingPrefs.edit {
+                        putInt("lastSeenVersionCode", BuildConfig.VERSION_CODE)
+                        remove(PAGE_KEY)
+                        remove(PAGE_VERSION_KEY)
+                    }
                 }
                 goToMainActivity()
             }
@@ -72,8 +75,10 @@ class StartActivity : BaseActivity() {
         if (next == page) return
         page = next
         if (!returningToMain) {
-            onboardingPrefs.edit().putInt(PAGE_VERSION_KEY, BuildConfig.VERSION_CODE)
-                .putInt(PAGE_KEY, page).apply()
+            onboardingPrefs.edit {
+                putInt(PAGE_VERSION_KEY, BuildConfig.VERSION_CODE)
+                putInt(PAGE_KEY, page)
+            }
         }
         renderPage()
         binding.onboardingScroll.scrollTo(0, 0)

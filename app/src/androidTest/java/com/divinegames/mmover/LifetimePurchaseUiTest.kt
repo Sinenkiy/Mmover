@@ -1001,8 +1001,8 @@ class LifetimePurchaseUiTest {
         var drawListener: ViewTreeObserver.OnDrawListener? = null
         val frameCommit = Runnable { committed.countDown() }
         scenario.onFrameActivity { activity ->
-            decor = fragment(activity).requireDialog().window!!.decorView
-            val view = decor!!
+            val view = fragment(activity).requireDialog().window!!.decorView
+            decor = view
             if (Build.VERSION.SDK_INT >= 29 && view.isHardwareAccelerated) {
                 view.viewTreeObserver.registerFrameCommitCallback(frameCommit)
             } else {

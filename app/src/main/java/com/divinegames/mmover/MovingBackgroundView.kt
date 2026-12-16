@@ -14,6 +14,9 @@ import android.util.AttributeSet
 import android.util.Log
 import android.view.View
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.scale
+import androidx.core.graphics.withClip
 import androidx.core.view.doOnLayout
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.lifecycleScope
@@ -139,7 +142,13 @@ class MovingBackgroundView(context: Context, attrs: AttributeSet?) : View(contex
                 Bitmap.createBitmap(pixels, ProceduralBackground.SIZE, ProceduralBackground.SIZE,
                     Bitmap.Config.ARGB_8888)
             } else withContext(Dispatchers.IO) {
-                val resourceId = resources.getIdentifier(newBackgroundKey, "drawable", context.packageName)
+                val resourceId = when (newBackgroundKey) {
+                    "background_blocks_small" -> R.drawable.background_blocks_small
+                    "background_blocks_medium" -> R.drawable.background_blocks_medium
+                    "background_blocks_large" -> R.drawable.background_blocks_large
+                    "background_stripes" -> R.drawable.background_stripes
+                    else -> 0
+                }
                 if (resourceId == 0) {
                     Log.e("BG_LOAD", "Фон не найден: $newBackgroundKey.")
                     return@withContext createErrorBitmap()
@@ -167,12 +176,7 @@ class MovingBackgroundView(context: Context, attrs: AttributeSet?) : View(contex
                         val scaledHeight = smallBitmap.height
                         Log.d("BG_LOAD", "Масштабируем Stripes до ${currentViewWidth}x${scaledHeight}")
 
-                        val scaledBitmap = Bitmap.createScaledBitmap(
-                            smallBitmap,
-                            currentViewWidth,
-                            scaledHeight,
-                            true
-                        )
+                        val scaledBitmap = smallBitmap.scale(currentViewWidth, scaledHeight)
                         if (scaledBitmap != smallBitmap) {
                             smallBitmap.recycle()
                         }
@@ -282,7 +286,7 @@ class MovingBackgroundView(context: Context, attrs: AttributeSet?) : View(contex
      * Создает маленький битмап-заглушку в случае ошибки.
      */
     private fun createErrorBitmap(): Bitmap {
-        return Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.DKGRAY) }
+        return createBitmap(1, 1).apply { eraseColor(Color.DKGRAY) }
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -312,10 +316,9 @@ class MovingBackgroundView(context: Context, attrs: AttributeSet?) : View(contex
                 canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), tilePaint)
                 return
             }
-            canvas.save()
-            canvas.clipRect(0, 0, width, height)
-            canvas.drawBitmap(bmp, -bitmapX, -bitmapY, null)
-            canvas.restore()
+            canvas.withClip(0, 0, width, height) {
+                drawBitmap(bmp, -bitmapX, -bitmapY, null)
+            }
         }
     }
 

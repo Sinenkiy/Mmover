@@ -406,8 +406,8 @@ class LifetimePurchaseDialog : DialogFragment() {
         ui.purchaseRefresh.isVisible = profile &&
             (state.unresolved || state.status == PurchaseStatus.ERROR)
         ui.purchaseRefresh.isEnabled = state.canRestore
-        ui.purchaseTestNotice.isVisible = !deleting && !enteringCode && (BuildConfig.DEBUG || BuildConfig.PURCHASE_ENVIRONMENT == "test")
-        ui.purchaseTestNotice.setText(if (BuildConfig.PURCHASE_ENVIRONMENT == "test") R.string.purchase_test_notice else R.string.purchase_debug_notice)
+        ui.purchaseTestNotice.isVisible = !deleting && !enteringCode && (BuildConfig.DEBUG || purchases.isTestEnvironment)
+        ui.purchaseTestNotice.setText(if (purchases.isTestEnvironment) R.string.purchase_test_notice else R.string.purchase_debug_notice)
         if (!state.authenticated && ui.purchaseEmail.text.isNullOrEmpty() && state.email.isNotBlank()) {
             ui.purchaseEmail.setText(state.email)
         }
