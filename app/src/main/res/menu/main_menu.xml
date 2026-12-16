@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
+        android:id="@+id/menu_how_to_use"
+        android:icon="@drawable/ic_help_circle"
+        android:title="@string/guide_how_to_use" />
+    <item
         android:id="@+id/menu_contact"
         android:icon="@drawable/ic_email"
         android:title="@string/menu_contact" />

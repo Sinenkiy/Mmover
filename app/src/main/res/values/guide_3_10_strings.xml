@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_how_to_use">How to use</string>
+    <string name="guide_next">Next</string>
+    <string name="guide_finish">Go to app</string>
+    <string name="guide_progress">%1$d / %2$d</string>
+    <string name="guide_progress_description">Step %1$d of %2$d</string>
+    <string name="guide_compatibility_title">Use the right mouse</string>
+    <string name="guide_work_apps">Mouse Mover helps keep your computer active while using Teams, Zoom, Slack and other apps.</string>
+    <string name="guide_placement_title">Place your mouse on the screen</string>
+    <string name="guide_controls_title">You are in control</string>
+    <string name="guide_compatibility_heading">A mouse with a red sensor is required (visible red light)</string>
+    <string name="guide_mouse_connected">Your mouse stays connected to the computer.</string>
+    <string name="guide_controls_intro">Set your rhythm and start when you are ready.</string>
+    <string name="guide_start_heading">Start moving</string>
+    <string name="guide_pause_heading">Automatic pauses</string>
+    <string name="guide_stop_heading">Stop at any time</string>
+    <string name="guide_sensor_image_description">A mouse with a visible red sensor is suitable; infrared and laser models may not work.</string>
+    <string name="guide_placement_image_description">Phone face up, mouse sensor facing down over the moving pattern, away from buttons and ads.</string>
+    <string name="guide_principle">Mouse Mover animates the phone screen so a compatible optical mouse detects movement.</string>
+    <string name="guide_compatibility">Compatibility depends on your mouse and screen. Infrared and laser sensors (invisible light) may not work.</string>
+    <string name="guide_placement">Lay the phone flat, screen up. Place the sensor over the middle of the moving pattern, away from controls and ads. Keep the screen and sensor clean.</string>
+    <string name="guide_start_stop">Tap Start. Choose the pattern, brightness and speed in Settings.</string>
+    <string name="guide_phases">During pauses, the screen goes dark and shows the time until the next movement.</string>
+    <string name="guide_keep_open">Tap Stop to finish at any time. Leaving or minimizing the app also stops movement.</string>
+    <string name="guide_troubleshooting_title">If the cursor does not move</string>
+    <string name="guide_troubleshooting">• Check that the mouse has a compatible optical sensor.\n• Move the sensor over the pattern.\n• Clean the phone screen.\n• Increase screen brightness.\n• Try another pattern in Settings.</string>
+</resources>

@@ -103,7 +103,7 @@ class SettingsNavigationTest {
         instrumentation.runOnMainSync { currentSettings.get().onBackPressedDispatcher.onBackPressed() }
         await("translated Main") { currentMain.get() !== original && currentMain.get().lifecycle.currentState == Lifecycle.State.RESUMED }
         instrumentation.runOnMainSync {
-            assertEquals("de", currentMain.get().resources.configuration.locales[0].language)
+            assertEquals("de", currentMain.get().appLocale.language)
             assertEquals(creationsBeforeSettings + 1, mainCreations.get())
             assertEquals(0, startCreations.get())
         }

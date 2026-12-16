@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="112dp" android:height="88dp" android:viewportWidth="112" android:viewportHeight="88">
+    <path android:fillColor="@color/purchase_icon_disk" android:pathData="M92,44A36,36 0,1 1,20,44A36,36 0,1 1,92,44" />
+    <path android:fillColor="@color/purchase_icon_body" android:strokeColor="@color/purchase_icon_line"
+        android:strokeWidth="2.5" android:pathData="M56,14C43,14 36,24 36,36L36,54C36,67 44,75 56,75C68,75 76,67 76,54L76,36C76,24 69,14 56,14Z" />
+    <path android:fillColor="@android:color/transparent" android:strokeColor="@color/purchase_icon_line"
+        android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M56,15V29M36,38H76" />
+    <path android:fillColor="@color/purchase_icon_line" android:pathData="M53,26Q53,23 56,23Q59,23 59,26L59,32Q59,35 56,35Q53,35 53,32Z" />
+    <path android:fillColor="@color/settings_accent" android:pathData="M91,8L93.5,15L101,18L93.5,21L91,28L88.5,21L81,18L88.5,15Z M16,50L18,55L23,57L18,59L16,64L14,59L9,57L14,55Z" />
+    <path android:fillColor="@android:color/transparent" android:strokeColor="@color/settings_accent"
+        android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M10,29L18,25M91,61L99,65M86,73L90,79" />
+</vector>

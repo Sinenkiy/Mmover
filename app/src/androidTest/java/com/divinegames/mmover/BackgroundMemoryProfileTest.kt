@@ -31,7 +31,7 @@ class BackgroundMemoryProfileTest {
         val directory = File(context.getExternalFilesDir(null), if (withAds) "background-memory-sdk" else "background-memory").apply { mkdirs() }
         val csv = File(directory, "samples.csv")
         csv.writeText("phase,pattern,pss_kib,private_kib,java_used_kib,native_alloc_kib,graphics_kib\n")
-        val manager = context.getSystemService(ActivityManager::class.java)
+        val manager = androidx.core.content.ContextCompat.getSystemService(context, ActivityManager::class.java)!!
         val ram = ActivityManager.MemoryInfo().also { manager.getMemoryInfo(it) }
         File(directory, "device.txt").writeText("SDK=${android.os.Build.VERSION.SDK_INT}\n" +
             "RAM_bytes=${ram.totalMem}\nmemoryClass_MiB=${manager.memoryClass}\n" +

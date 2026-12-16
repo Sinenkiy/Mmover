@@ -137,6 +137,73 @@ class BannerRefreshControllerTest {
         assertEquals(listOf(0L), requests)
     }
 
+    @Test fun emptyStickySlotRetriesTwiceWithBackoffThenStops() {
+        val banner = controller(sdk = true)
+        banner.resume(); clock.advance(0)
+        banner.failed()
+        repeat(5) { banner.resume() }
+        clock.advance(59999)
+        assertEquals(listOf(0L), requests)
+        clock.advance(1)
+        banner.failed()
+        clock.advance(119999)
+        assertEquals(listOf(0L, 60000L), requests)
+        clock.advance(1)
+        banner.failed()
+        banner.pause(); banner.resume(); clock.advance(900000)
+        assertEquals(listOf(0L, 60000L, 180000L), requests)
+    }
+
+    @Test fun onlyEmptySlotRetriesAndSuccessHandsOffToSdk() {
+        val top = controller(sdk = true)
+        val bottom = controller(sdk = true, state = BannerTimingState())
+        top.resume(); bottom.resume(); clock.advance(0)
+        top.failed(); bottom.loaded()
+        clock.advance(60000)
+        assertEquals(listOf(0L, 0L, 60000L), requests)
+        top.loaded()
+        assertEquals(BannerTimingState.MIN_INTERVAL_MS, timing.retryDelayMs)
+        top.failed(); bottom.failed()
+        clock.advance(600000)
+        assertEquals(listOf(0L, 0L, 60000L), requests)
+    }
+
+    @Test fun sdkFillingBeforeRetryCancelsPendingRequest() {
+        val banner = controller(sdk = true)
+        banner.resume(); clock.advance(0); banner.failed()
+        val oldRetry = clock.tasks.last().action
+        clock.advance(30000); banner.loaded()
+        clock.advance(30000); oldRetry(); clock.advance(300000)
+        assertEquals(listOf(0L), requests)
+    }
+
+    @Test fun sdkImpressionAlsoStopsRetryWithoutLoadCallback() {
+        val banner = controller(sdk = true)
+        banner.resume(); clock.advance(0); banner.failed()
+        clock.advance(5000); banner.impression()
+        banner.pause(); banner.resume(); clock.advance(600000)
+        assertEquals(listOf(0L), requests)
+    }
+
+    @Test fun stickyRetriesRespectPauseAndClose() {
+        val banner = controller(sdk = true)
+        banner.resume(); clock.advance(0); banner.failed()
+        banner.pause(); clock.advance(90000)
+        assertEquals(listOf(0L), requests)
+        banner.resume(); clock.advance(0); banner.failed()
+        val late = clock.tasks.last().action
+        banner.close(); clock.advance(300000); late()
+        assertEquals(listOf(0L, 90000L), requests)
+    }
+
+    @Test fun newPaidAccessPreventsRetryWhileSlotStillExists() {
+        val banner = controller(sdk = true)
+        banner.resume(); clock.advance(0); banner.failed()
+        allowed = false
+        clock.advance(120000)
+        assertEquals(listOf(0L), requests)
+    }
+
     @Test fun savedDeadlineAndBackoffSurviveNewControllerAndState() {
         var savedNext = 0L
         var savedRetry = 0L

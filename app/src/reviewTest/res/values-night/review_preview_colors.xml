@@ -1,0 +1,9 @@
+<resources>
+    <color name="review_preview_background">#11131C</color>
+    <color name="review_preview_surface">#1E2230</color>
+    <color name="review_preview_text">#F1F2FA</color>
+    <color name="review_preview_secondary">#B7BED1</color>
+    <color name="review_preview_accent">#B9BFFF</color>
+    <color name="review_preview_on_accent">#20265F</color>
+    <color name="review_preview_icon_background">#303750</color>
+</resources>

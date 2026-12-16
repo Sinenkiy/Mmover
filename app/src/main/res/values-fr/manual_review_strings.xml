@@ -1,0 +1,15 @@
+<resources>
+    <string name="manual_review_button">Évaluer l’application</string>
+    <string name="manual_review_opening">Ouverture…</string>
+    <string name="manual_review_exists">Vous avez déjà évalué Mouse Mover dans RuStore.</string>
+    <string name="manual_review_unavailable">Impossible d’ouvrir le formulaire d’évaluation. Vérifiez que RuStore est installé, à jour et que vous êtes connecté, ou réessayez plus tard.</string>
+    <string name="manual_review_timeout">RuStore n’a pas répondu. Veuillez réessayer.</string>
+    <string name="manual_review_title">Soutenez Mouse Mover</string>
+    <string name="manual_review_message">Merci d’évaluer l’application. Votre avis compte pour nous et nous aide à améliorer Mouse Mover.</string>
+    <string name="manual_review_store_opened">Vous pouvez laisser une évaluation sur la page de Mouse Mover dans RuStore.</string>
+    <string name="manual_review_limit">RuStore limite temporairement l’affichage du formulaire. Ouvrez la page de Mouse Mover dans RuStore pour laisser une évaluation.</string>
+    <string name="manual_review_missing">Installez RuStore et connectez-vous pour laisser une évaluation.</string>
+    <string name="manual_review_login">Connectez-vous à RuStore, puis réessayez.</string>
+    <string name="manual_review_outdated">Mettez RuStore à jour, puis réessayez.</string>
+    <string name="manual_review_unsupported">Le formulaire d’évaluation est indisponible sur cette version d’Android et la page RuStore n’a pas pu être ouverte.</string>
+</resources>

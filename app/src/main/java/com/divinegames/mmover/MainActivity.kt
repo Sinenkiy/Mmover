@@ -7,9 +7,11 @@ import android.util.Log
 import android.view.MenuItem
 import android.view.View
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
@@ -23,11 +25,14 @@ class MainActivity : BaseActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var prefs: SharedPreferences
+    private val purchases get() = (application as MouseMoverApplication).lifetimePurchases
     private lateinit var motionController: MotionController
     private lateinit var rewardController: RewardAccessController
     private lateinit var timerRewardController: RewardAccessController
     private var timerRewardDialog: StealthRewardDialog? = null
     private var timerRewardNoticePending = false
+    private var lastTimerAccessAttempt: String? = null
+    private var timerDiagnosticsDialog: androidx.appcompat.app.AlertDialog? = null
     internal lateinit var adsController: MainAdsController
         private set
     internal lateinit var reviewController: ReviewController
@@ -41,11 +46,13 @@ class MainActivity : BaseActivity() {
     private var settingsResultReceived = false
     private var screenLanguage = ""
     private var backgroundStyle: String? = null
+    private var exitRequestedAt: Long? = null
+    private var exitToast: Toast? = null
     private val vibrator: Vibrator? by lazy {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             getSystemService(VibratorManager::class.java)?.defaultVibrator
         } else {
-            getSystemService(Vibrator::class.java)
+            androidx.core.content.ContextCompat.getSystemService(this, Vibrator::class.java)
         }
     }
     private val settingsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -61,6 +68,16 @@ class MainActivity : BaseActivity() {
         window.statusBarColor = androidx.core.content.ContextCompat.getColor(this, R.color.glass_header)
         WindowInsetsControllerCompat(window, binding.root).isAppearanceLightStatusBars = false
         binding.centerStatusTextView.visibility = View.GONE
+        // The safe area belongs to the screen, not to the optional bottom ad.
+        // Removing the ad after a purchase must not remove navigation-bar space.
+        ViewCompat.setOnApplyWindowInsetsListener(binding.mainContainer) { view, insets ->
+            val safe = insets.getInsets(
+                WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.updatePadding(left = safe.left, right = safe.right, bottom = safe.bottom)
+            // Descendants receive only the remaining area (the header owns the top).
+            insets.inset(safe.left, 0, safe.right, safe.bottom)
+        }
         // A 48dp control row plus only the insets delivered to this window.
         // Older Android versions already place the content below the status bar.
         ViewCompat.setOnApplyWindowInsetsListener(binding.titleBar) { view, insets ->
@@ -70,30 +87,31 @@ class MainActivity : BaseActivity() {
             view.updatePadding(left = safe.left, top = safe.top, right = safe.right)
             insets
         }
-        ViewCompat.requestApplyInsets(binding.titleBar)
+        ViewCompat.requestApplyInsets(binding.mainContainer)
 
-        val locale = resources.configuration.locales[0]
+        val locale = appLocale
         Log.d("RegionDebug", "Device locale: ${locale.language}-${locale.country}")
         prefs = PreferenceManager.getDefaultSharedPreferences(this)
         reviewController = ReviewController(
             ReviewPolicy(PreferenceReviewStore(this)), MainThreadScheduler(),
-            RuStoreReviewGateway(applicationContext), canShow = ::canPromptForReview
+            createReviewGateway(applicationContext), canShow = ::canPromptForReview
         )
         rewardController = RewardAccessController(
-            RewardAccess(PreferenceRewardAccessStore(prefs)),
+            RewardAccess(PreferenceRewardAccessStore(prefs), permanentAccess = { purchases.state.value.owned }),
             MainThreadScheduler()
         ) { enabled -> renderStealthSwitch(enabled) }
         timerRewardController = RewardAccessController(
             RewardAccess(PreferenceRewardAccessStore(prefs,
-                PreferenceRewardAccessStore.TIMER_DATE, PreferenceRewardAccessStore.TIMER_ENABLED)),
+                PreferenceRewardAccessStore.TIMER_DATE, PreferenceRewardAccessStore.TIMER_ENABLED), permanentAccess = { purchases.state.value.owned }),
             MainThreadScheduler()
-        ) { if (::sessionTimer.isInitialized) renderSessionTimer(sessionTimer.state) }
+        ) { refreshSessionTimerAccess() }
         adsController = MainAdsController(
             this, binding.mainContainer, binding.adViewContainerTop, binding.adViewContainerBottom,
             onReward = { rewardController.grant() },
             onStateChanged = ::updateStealthSwitchState,
             onMessage = { showSafeToast(it) },
-            onFullscreenAd = { reviewController.onFullscreenAd() }
+            onFullscreenAd = { reviewController.onFullscreenAd() },
+            permanentAccess = { purchases.state.value.owned }
         )
         motionController = MotionController(
             MainThreadScheduler(),
@@ -111,24 +129,51 @@ class MainActivity : BaseActivity() {
             onStateChanged = ::renderSessionTimer,
             onFinished = {
                 motionController.stop()
+                refreshSessionTimerAccess()
                 reviewController.onAutomaticStop()
                 showSafeToast(R.string.session_timer_finished)
             }
         )
         supportFragmentManager.setFragmentResultListener(SessionTimerDialogFragment.RESULT, this) { _, result ->
             val minutes = result.getInt(SessionTimerDialogFragment.MINUTES).coerceIn(0, SessionTimerController.MAX_MINUTES)
-            if (minutes > 0 && !canUseSessionTimer()) showTimerRewardDialog(minutes)
+            val allowed = minutes == 0 || canUseSessionTimer()
+            recordTimerAccessAttempt("apply", allowed, minutes)
+            if (!allowed) showTimerRewardDialog(minutes)
             else applySessionTimer(minutes)
         }
-        renderSessionTimer(sessionTimer.state)
-        screenLanguage = LocaleHelper.getLanguage(this)
+        supportFragmentManager.setFragmentResultListener(CycleSettingsDialogFragment.RESULT, this) { _, _ ->
+            updateModeDescription(rewardController.isEnabled())
+        }
+        refreshSessionTimerAccess()
+        screenLanguage = appLocale.language
         backgroundStyle = prefs.getString("animation_style", "generated_contrast_noise")
         binding.loadingIndicator.visibility = View.VISIBLE
         setUiEnabled(false)
         binding.titleTextView.text = getString(R.string.app_name)
         updateStealthSwitchState()
         setupClickListeners()
+        renderStoppedAppearance()
 
+        var timerPreviouslyPaid = purchases.state.value.owned
+        lifecycleScope.launch {
+            purchases.state.collect { state ->
+                val paidAccessLost = timerPreviouslyPaid && !state.owned
+                timerPreviouslyPaid = state.owned
+                adsController.setPaidAccess(state.owned)
+                if (state.owned) {
+                    stealthDialog?.dismiss(); stealthDialog = null
+                    timerRewardDialog?.dismiss(); timerRewardDialog = null
+                }
+                updateStealthSwitchState()
+                if (paidAccessLost && sessionTimer.state.minutes > 0 && !canUseSessionTimer()) {
+                    // Revoking a running paid timer must not turn it into unbounded movement.
+                    motionController.stop()
+                    sessionTimer.stop()
+                    reviewController.onAutomaticStop()
+                }
+                refreshSessionTimerAccess()
+            }
+        }
         adsController.initialize()
         logMem("before_bg_load")
         binding.movingBackground.loadBackgroundWithCallback {
@@ -147,11 +192,13 @@ class MainActivity : BaseActivity() {
         binding.settingsButton.isEnabled = enabled
         binding.removeAdsButton.isEnabled = enabled
         binding.timerButton.isEnabled = enabled
+        binding.modeDescription.isEnabled = enabled
     }
 
     private fun renderMotion(state: MotionController.State) {
         when (state) {
             MotionController.State.Moving -> {
+                setReadyStatusVisible(false)
                 binding.movingBackground.stopMovement()
                 stopVibration()
                 binding.centerStatusTextView.visibility = View.GONE
@@ -164,7 +211,10 @@ class MainActivity : BaseActivity() {
                 startVibration()
             }
             MotionController.State.Stopped -> {
-                if (::sessionTimer.isInitialized) sessionTimer.stop()
+                if (::sessionTimer.isInitialized) {
+                    sessionTimer.stop()
+                    refreshSessionTimerAccess()
+                }
                 binding.movingBackground.stopMovement()
                 stopVibration()
                 allowScreenToLock()
@@ -173,8 +223,10 @@ class MainActivity : BaseActivity() {
                 binding.playPauseButton.setIconResource(R.drawable.ic_media_play2)
                 binding.movingBackground.setPowerSavingMode(false)
                 binding.centerStatusTextView.visibility = View.GONE
+                renderStoppedAppearance()
             }
             is MotionController.State.Waiting -> {
+                setReadyStatusVisible(false)
                 if (binding.centerStatusTextView.visibility != View.VISIBLE) {
                     binding.movingBackground.stopMovement()
                     stopVibration()
@@ -188,7 +240,7 @@ class MainActivity : BaseActivity() {
                     if (state.stealth) R.string.mode_stealth_label else R.string.mode_normal_label
                 )
                 binding.centerStatusTextView.text = getString(
-                    R.string.power_saving_mode_text, minutes, seconds, modeLabel
+                    R.string.main_waiting_status, minutes, seconds, modeLabel
                 )
             }
         }
@@ -219,33 +271,41 @@ class MainActivity : BaseActivity() {
         listOf(binding.settingsButton, binding.backButton, binding.optionsButton, binding.removeAdsButton, binding.timerButton)
             .forEach(hints::bind)
         binding.timerButton.setOnClickListener { showSessionTimer() }
+        if (BuildConfig.PURCHASE_ENVIRONMENT == "test") {
+            binding.timerButton.setOnLongClickListener { showTimerAccessDiagnostics(); true }
+        }
+        binding.modeDescription.setOnClickListener { showCycleSettings() }
         binding.settingsButton.setOnClickListener {
             reviewController.cancelPending()
             settingsLauncher.launch(Intent(this, SettingsActivity::class.java))
         }
         binding.removeAdsButton.setOnClickListener {
             reviewController.cancelPending()
-            if (canShowUi()) {
-                AlertDialog.Builder(this)
-                    .setTitle(R.string.remove_ads_purchase)
-                    .setMessage(R.string.remove_ads_unavailable)
-                    .setPositiveButton(android.R.string.ok, null)
-                    .show()
+            if (canShowUi() && !supportFragmentManager.isStateSaved &&
+                supportFragmentManager.findFragmentByTag(PurchaseOfferDialog.TAG) == null &&
+                supportFragmentManager.findFragmentByTag(LifetimePurchaseDialog.TAG) == null) {
+                motionController.stop()
+                reviewController.onAutomaticStop()
+                restoreUserSettings()
+                PurchaseOfferDialog().showNow(supportFragmentManager, PurchaseOfferDialog.TAG)
             }
         }
         binding.backButton.setOnClickListener {
-            openStartScreen()
+            openHowToUse()
         }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                openStartScreen()
+                requestExit()
             }
         })
 
         binding.playPauseButton.setOnClickListener {
             if (motionController.state == MotionController.State.Stopped) {
-                if (sessionTimer.state.minutes > 0 && !canUseSessionTimer()) {
+                refreshSessionTimerAccess()
+                val allowed = sessionTimer.state.minutes == 0 || canUseSessionTimer()
+                recordTimerAccessAttempt("start", allowed, sessionTimer.state.minutes)
+                if (!allowed) {
                     showTimerRewardDialog()
                     return@setOnClickListener
                 }
@@ -269,6 +329,7 @@ class MainActivity : BaseActivity() {
             reviewController.cancelPending()
             val popup = createMainMenu(view) { menuItem: MenuItem ->
                 when (menuItem.itemId) {
+                    R.id.menu_how_to_use -> openHowToUse()
                     R.id.menu_settings -> settingsLauncher.launch(Intent(this, SettingsActivity::class.java))
                     R.id.menu_contact -> sendEmail() // <-- ДОБАВЛЕНО
                     R.id.menu_share -> shareAppLink()
@@ -280,7 +341,87 @@ class MainActivity : BaseActivity() {
         }
     }
 
+    private fun openHowToUse() {
+        reviewController.cancelPending()
+        startActivity(InfoActivity.howToUseIntent(this))
+    }
+
+    private fun showCycleSettings() {
+        if (!canShowUi() || supportFragmentManager.isStateSaved || adsController.isFullscreenShowing ||
+            supportFragmentManager.findFragmentByTag(CycleSettingsDialogFragment.TAG) != null) return
+        reviewController.cancelPending()
+        motionController.stop()
+        reviewController.onAutomaticStop()
+        CycleSettingsDialogFragment.newInstance().showNow(supportFragmentManager, CycleSettingsDialogFragment.TAG)
+    }
+
+    private fun renderStoppedAppearance() {
+        val calm = prefs.getBoolean("calm_background_before_start", true)
+        binding.movingBackground.setCalmBackground(calm)
+        setReadyStatusVisible(calm)
+    }
+
+    private fun setReadyStatusVisible(visible: Boolean) {
+        val visibility = if (visible) View.VISIBLE else View.GONE
+        binding.readyStatusContainer.visibility = visibility
+        binding.readyStatusTextView.visibility = visibility
+    }
+
     internal fun canUseSessionTimer() = timerRewardController.hasAccess()
+
+    private fun refreshSessionTimerAccess() {
+        if (!::sessionTimer.isInitialized) return
+        if (sessionTimer.clearUnavailableSelection(canUseSessionTimer())) {
+            // Only the chosen duration is reset. A genuine daily reward is never erased.
+            prefs.edit { putInt(SessionTimerController.PREFERENCE, 0) }
+        } else {
+            renderSessionTimer(sessionTimer.state)
+        }
+    }
+
+    /** Test-only evidence for a reported access mismatch. Never changes entitlements or logs secrets. */
+    private fun recordTimerAccessAttempt(action: String, allowed: Boolean, minutes: Int) {
+        if (BuildConfig.PURCHASE_ENVIRONMENT != "test") return
+        val reward = PreferenceRewardAccessStore(prefs,
+            PreferenceRewardAccessStore.TIMER_DATE, PreferenceRewardAccessStore.TIMER_ENABLED).read()
+        lastTimerAccessAttempt = "lastAction=$action\nlastActionAllowed=$allowed\n" +
+            "lastActionMinutes=$minutes\nlastActionLocalTime=${java.time.ZonedDateTime.now()}\n" +
+            "lastActionPaidAccess=${purchases.state.value.owned}\n" +
+            "lastActionRewardDate=${reward.date}\nlastActionRewardEnabled=${reward.enabled}"
+    }
+
+    private fun showTimerAccessDiagnostics() {
+        if (BuildConfig.PURCHASE_ENVIRONMENT != "test" || !canShowUi() ||
+            supportFragmentManager.isStateSaved || adsController.isFullscreenShowing ||
+            timerDiagnosticsDialog?.isShowing == true) return
+        reviewController.cancelPending()
+        val reward = PreferenceRewardAccessStore(prefs,
+            PreferenceRewardAccessStore.TIMER_DATE, PreferenceRewardAccessStore.TIMER_ENABLED).read()
+        val timer = sessionTimer.state
+        val report = "timerDiagnostics=20261205\nversion=${BuildConfig.VERSION_NAME}\n" +
+            "package=$packageName\nenvironment=${BuildConfig.PURCHASE_ENVIRONMENT}\n" +
+            "localDate=${java.time.LocalDate.now()}\nsavedRewardDate=${reward.date}\n" +
+            "savedRewardEnabled=${reward.enabled}\npaidAccess=${purchases.state.value.owned}\n" +
+            "canUseTimer=${canUseSessionTimer()}\nphase=${timer.phase}\nminutes=${timer.minutes}\n" +
+            "remainingSeconds=${timer.remainingSeconds}\nsessionRunning=${timer.sessionRunning}\n" +
+            (lastTimerAccessAttempt ?: "lastAction=none")
+        timerDiagnosticsDialog = com.google.android.material.dialog.MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_MouseMover_RewardDialog)
+            .setTitle(R.string.timer_diagnostics_title)
+            .setMessage(getString(R.string.timer_diagnostics_hint) + "\n\n" + report)
+            .setPositiveButton(R.string.timer_diagnostics_copy) { _, _ ->
+                (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager)
+                    .setPrimaryClip(android.content.ClipData.newPlainText("Mouse Mover timer diagnostics", report))
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show().also { dialog ->
+                dialog.findViewById<android.widget.TextView>(android.R.id.message)?.setTextIsSelectable(true)
+                dialog.window?.let { window ->
+                    window.attributes = window.attributes.apply {
+                        screenBrightness = (prefs.getInt("brightness", 100) / 100f).coerceIn(0f, 1f)
+                    }
+                }
+            }
+    }
 
     private fun applySessionTimer(minutes: Int) {
         prefs.edit { putInt(SessionTimerController.PREFERENCE, minutes) }
@@ -337,13 +478,14 @@ class MainActivity : BaseActivity() {
         })
         if (ViewCompat.getStateDescription(binding.timerButton) != status)
             ViewCompat.setStateDescription(binding.timerButton, status)
-        binding.timerStatus.visibility = if (state.minutes == 0) View.GONE else View.VISIBLE
+        binding.mainContainer.setTimerStatusRequired(state.minutes > 0)
         binding.timerStatus.text = if (state.minutes > 0 && locked) getString(R.string.session_timer_locked) else when (state.phase) {
             SessionTimerController.Phase.OFF -> ""
             SessionTimerController.Phase.READY -> getString(R.string.session_timer_ready, formatSessionTime(state.remainingSeconds))
             SessionTimerController.Phase.RUNNING -> getString(R.string.session_timer_running, formatSessionTime(state.remainingSeconds))
             SessionTimerController.Phase.FINISHED -> getString(R.string.session_timer_finished)
         }
+        binding.mainContainer.refreshTimerDescription()
         (supportFragmentManager.findFragmentByTag(SessionTimerDialogFragment.TAG) as? SessionTimerDialogFragment)?.render(state, canUseSessionTimer())
     }
 
@@ -358,11 +500,25 @@ class MainActivity : BaseActivity() {
         }
     }
 
-    private fun openStartScreen() {
+    private fun requestExit() {
         reviewController.cancelPending()
-        startActivity(Intent(this, StartActivity::class.java)
-            .putExtra("forceOnboarding", true)
-            .putExtra(StartActivity.RETURN_TO_MAIN, true))
+        val now = SystemClock.elapsedRealtime()
+        val previous = exitRequestedAt
+        if (previous != null && now - previous in 0L..2000L) {
+            clearExitRequest()
+            finishAffinity()
+        } else {
+            clearExitRequest()
+            exitRequestedAt = now
+            exitToast = Toast.makeText(this, R.string.main_back_to_exit, Toast.LENGTH_SHORT)
+                .also { it.show() }
+        }
+    }
+
+    private fun clearExitRequest() {
+        exitRequestedAt = null
+        exitToast?.cancel()
+        exitToast = null
     }
 
     private fun showStealthModeDialog() {
@@ -394,6 +550,8 @@ class MainActivity : BaseActivity() {
             getString(R.string.motion_description, prefs.getInt("active_duration", 10).coerceAtLeast(1),
                 pauseSeconds / 60, pauseSeconds % 60)
         }
+        binding.modeDescription.contentDescription =
+            "${getString(R.string.cycle_settings_open)}. ${binding.modeDescription.text}"
     }
 
     private fun updateStealthSwitchState() {
@@ -430,16 +588,18 @@ class MainActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (screenLanguage != LocaleHelper.getEffectiveLanguage(this)) {
+            // Defer recreation until resume/result delivery finishes on Android 5.
+            androidx.core.app.ActivityCompat.recreate(this)
+            return
+        }
         if (settingsResultReceived) {
             settingsResultReceived = false
-            if (screenLanguage != LocaleHelper.getLanguage(this)) {
-                recreate()
-                return
-            }
             val newStyle = prefs.getString("animation_style", "generated_contrast_noise")
             backgroundDirty = backgroundStyle != newStyle
             backgroundStyle = newStyle
         }
+        purchases.onForeground()
         reviewController.onResume()
         rewardController.onResume()
         timerRewardController.onResume()
@@ -448,6 +608,7 @@ class MainActivity : BaseActivity() {
 
         logMem("onResume")
         restoreUserSettings()
+        if (motionController.state == MotionController.State.Stopped) renderStoppedAppearance()
         if (backgroundDirty) {
             backgroundDirty = false
             binding.movingBackground.loadBackgroundWithCallback {
@@ -459,8 +620,10 @@ class MainActivity : BaseActivity() {
     }
 
     override fun onPause() {
+        clearExitRequest()
         super.onPause()
         logMem("onPause")
+        purchases.onBackground()
         reviewController.onPause()
         motionController.stop()
         rewardController.onPause()
@@ -469,11 +632,14 @@ class MainActivity : BaseActivity() {
     }
 
     override fun onDestroy() {
+        clearExitRequest()
         reviewController.close()
         stealthDialog?.dismiss()
         stealthDialog = null
         timerRewardDialog?.dismiss()
         timerRewardDialog = null
+        timerDiagnosticsDialog?.dismiss()
+        timerDiagnosticsDialog = null
         adsController.close()
         rewardController.close()
         timerRewardController.close()
@@ -511,15 +677,20 @@ class MainActivity : BaseActivity() {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus) clearExitRequest()
         if (!hasFocus && ::reviewController.isInitialized) reviewController.cancelPending()
     }
 
     private fun canPromptForReview(): Boolean =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
         canShowUi() && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
             window.decorView.hasWindowFocus() &&
             motionController.state == MotionController.State.Stopped &&
             stealthDialog?.isShowing != true && timerRewardDialog?.isShowing != true &&
-            !timerDialogVisible && !adsController.isFullscreenShowing
+            !timerDialogVisible && !adsController.isFullscreenShowing &&
+            supportFragmentManager.findFragmentByTag(CycleSettingsDialogFragment.TAG) == null &&
+            supportFragmentManager.findFragmentByTag(LifetimePurchaseDialog.TAG) == null &&
+            supportFragmentManager.findFragmentByTag(PurchaseOfferDialog.TAG) == null
 
     private fun logMem(tag: String) {
         val rt = Runtime.getRuntime()

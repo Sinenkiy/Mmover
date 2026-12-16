@@ -1,0 +1,16 @@
+<resources>
+    <string name="review_preview_title">Einladung zur Bewertung</string>
+    <string name="review_preview_description">Sie können die Einladung beliebig oft ansehen. Ohne vorherige Nutzung oder Wartezeit.</string>
+    <string name="review_preview_theme">Darstellung</string>
+    <string name="review_preview_theme_system">System</string>
+    <string name="review_preview_theme_light">Hell</string>
+    <string name="review_preview_theme_dark">Dunkel</string>
+    <string name="review_preview_show">Einladung anzeigen</string>
+    <string name="review_preview_note">Die Einladung öffnet die Seite der Haupt-App MMover in RuStore. Es wird keine Bewertung automatisch gesendet.</string>
+    <string name="review_preview_no_store">RuStore oder ein Browser konnte nicht geöffnet werden.</string>
+    <string name="review_invitation_title">Teilen Sie Ihre Erfahrungen</string>
+    <string name="review_invitation_message">Ihre Bewertung hilft uns, MMover zu verbessern, und zeigt anderen, was die App bietet.</string>
+    <string name="review_invitation_destination">Öffnet die MMover-Seite in RuStore.</string>
+    <string name="review_invitation_open_store">In RuStore bewerten</string>
+    <string name="review_invitation_later">Nicht jetzt</string>
+</resources>

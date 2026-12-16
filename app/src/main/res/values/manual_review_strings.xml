@@ -1,0 +1,15 @@
+<resources>
+    <string name="manual_review_button">Rate app</string>
+    <string name="manual_review_opening">Opening…</string>
+    <string name="manual_review_exists">You have already rated Mouse Mover in RuStore.</string>
+    <string name="manual_review_unavailable">RuStore could not open the review form. Make sure RuStore is installed, up to date and signed in, or try again later.</string>
+    <string name="manual_review_timeout">RuStore did not respond. Please try again.</string>
+    <string name="manual_review_title">Support Mouse Mover</string>
+    <string name="manual_review_message">Please rate the app. Your feedback matters to us and helps us make Mouse Mover better.</string>
+    <string name="manual_review_store_opened">You can leave a rating on the Mouse Mover page in RuStore.</string>
+    <string name="manual_review_limit">RuStore is temporarily limiting the review form. Open the Mouse Mover page in RuStore to leave a rating.</string>
+    <string name="manual_review_missing">Install RuStore and sign in to leave a rating.</string>
+    <string name="manual_review_login">Sign in to RuStore, then try again.</string>
+    <string name="manual_review_outdated">Update RuStore, then try again.</string>
+    <string name="manual_review_unsupported">The review form is unavailable on this Android version, and the RuStore page could not be opened.</string>
+</resources>

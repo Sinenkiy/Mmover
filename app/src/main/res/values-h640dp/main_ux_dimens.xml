@@ -1,0 +1,5 @@
+<resources>
+    <dimen name="main_panel_top_gap">16dp</dimen>
+    <dimen name="main_controls_side_gap">16dp</dimen>
+    <dimen name="main_controls_padding">8dp</dimen>
+</resources>

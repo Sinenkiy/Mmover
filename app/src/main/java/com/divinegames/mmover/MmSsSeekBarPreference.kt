@@ -2,20 +2,26 @@ package com.divinegames.mmover
 
 import android.content.Context
 import android.util.AttributeSet
-
-
-import androidx.preference.SeekBarPreference
+import androidx.preference.Preference
 
 class MmSsSeekBarPreference @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    // важное отличие — берем стиль из androidx.preference
     defStyleAttr: Int = androidx.preference.R.attr.seekBarPreferenceStyle
-) : SeekBarPreference(context, attrs, defStyleAttr) {
+) : SteppedSeekBarPreference(context, attrs, defStyleAttr) {
 
     init {
         // The localized summary displays minutes/seconds. AndroidX's numeric label
         // would overwrite that format with raw five-second steps during dragging.
         showSeekBarValue = false
+        CycleDurationSetting.forKey(key)?.let { setting ->
+            min = setting.minimum
+            max = setting.maximum
+            setDefaultValue(setting.defaultValue)
+            updatesContinuously = true
+            summaryProvider = Preference.SummaryProvider<MmSsSeekBarPreference> {
+                CycleDurationUi.format(context, setting, it.value)
+            }
+        }
     }
 }

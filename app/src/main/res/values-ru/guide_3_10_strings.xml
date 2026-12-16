@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_how_to_use">Как пользоваться</string>
+    <string name="guide_next">Дальше</string>
+    <string name="guide_finish">К приложению</string>
+    <string name="guide_progress">%1$d / %2$d</string>
+    <string name="guide_progress_description">Шаг %1$d из %2$d</string>
+    <string name="guide_compatibility_title">Используйте правильную мышь</string>
+    <string name="guide_work_apps">Mouse Mover помогает компьютеру оставаться активным при работе в Teams, Zoom, Slack и других приложениях.</string>
+    <string name="guide_placement_title">Положите мышь на экран</string>
+    <string name="guide_controls_title">Всё под контролем</string>
+    <string name="guide_compatibility_heading">Необходима мышь с красным датчиком (видимый красный свет)</string>
+    <string name="guide_mouse_connected">Мышь остаётся подключённой к компьютеру.</string>
+    <string name="guide_controls_intro">Настройте ритм и запускайте, когда будете готовы.</string>
+    <string name="guide_start_heading">Запускайте движение</string>
+    <string name="guide_pause_heading">Автоматические паузы</string>
+    <string name="guide_stop_heading">Останавливайте в любой момент</string>
+    <string name="guide_sensor_image_description">Мышь с видимым красным датчиком подходит; инфракрасные и лазерные модели могут не работать.</string>
+    <string name="guide_placement_image_description">Телефон экраном вверх, датчик мыши направлен вниз на движущийся рисунок, вдали от кнопок и рекламы.</string>
+    <string name="guide_principle">Mouse Mover двигает рисунок на экране телефона, чтобы совместимая оптическая мышь воспринимала движение.</string>
+    <string name="guide_compatibility">Совместимость зависит от мыши и экрана. Инфракрасные и лазерные датчики (невидимый свет) могут не работать.</string>
+    <string name="guide_placement">Положите телефон ровно, экраном вверх. Датчик разместите в центре движущегося рисунка, вдали от кнопок и рекламы. Экран и датчик должны быть чистыми.</string>
+    <string name="guide_start_stop">Нажмите «Запустить». Рисунок, яркость и скорость меняются в настройках.</string>
+    <string name="guide_phases">Во время паузы экран темнеет и показывает время до следующего движения.</string>
+    <string name="guide_keep_open">Нажмите «Остановить», чтобы закончить в любой момент. При выходе или сворачивании приложения движение также прекращается.</string>
+    <string name="guide_troubleshooting_title">Если курсор не двигается</string>
+    <string name="guide_troubleshooting">• Проверьте совместимость оптического датчика.\n• Переместите датчик на область рисунка.\n• Протрите экран телефона.\n• Увеличьте яркость экрана.\n• Попробуйте другой рисунок в настройках.</string>
+</resources>

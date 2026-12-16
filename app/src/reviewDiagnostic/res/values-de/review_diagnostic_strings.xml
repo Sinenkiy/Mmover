@@ -1,0 +1,28 @@
+<resources>
+    <string name="diagnostic_title">MMover · RuStore-Diagnose</string>
+    <string name="diagnostic_description">Diese Taste fordert das echte RuStore-Bewertungsfenster ohne lokale Nutzungs- oder Wartebedingungen an. RuStore kann die Anzeige ablehnen. Es wird keine Bewertung automatisch gesendet.</string>
+    <string name="diagnostic_request">RuStore-Bewertung anfordern</string>
+    <string name="diagnostic_status_heading">SDK-Ergebnis</string>
+    <string name="diagnostic_idle">Bereit. Noch keine Anfrage gesendet.</string>
+    <string name="diagnostic_preparing">requestReviewFlow: Vorbereitung…</string>
+    <string name="diagnostic_launched">launchReviewFlow: aufgerufen. Warten auf das SDK-Ergebnis.</string>
+    <string name="diagnostic_finished">launchReviewFlow: abgeschlossen. Dies bestätigt weder die Anzeige des Formulars noch eine abgegebene Bewertung.</string>
+    <string name="diagnostic_cancelled">Vorbereitung abgebrochen: Der Bildschirm hat den Fokus verloren. Zurückkehren und erneut drücken.</string>
+    <string name="diagnostic_timed_out">requestReviewFlow: keine Antwort innerhalb von 15 Sekunden. Keine automatische Wiederholung.</string>
+    <string name="diagnostic_failed">%1$s: %2$s\n%3$s</string>
+    <string name="diagnostic_error_auth">Melden Sie sich auf diesem Gerät bei RuStore an.</string>
+    <string name="diagnostic_error_missing">RuStore ist nicht installiert.</string>
+    <string name="diagnostic_error_outdated">Aktualisieren Sie RuStore auf diesem Gerät.</string>
+    <string name="diagnostic_error_exists">Laut RuStore hat dieses Konto die App bereits bewertet.</string>
+    <string name="diagnostic_error_limit">RuStore begrenzt die Anfragen. Bitte warten; die Taste setzt das Limit nicht zurück.</string>
+    <string name="diagnostic_error_banned">RuStore meldet eine Sperre des Kontos oder der App.</string>
+    <string name="diagnostic_error_info">RuStore hat ReviewInfo abgelehnt. Erneutes Drücken bereitet eine neue Anfrage vor.</string>
+    <string name="diagnostic_error_other">SDK-Fehler. Bewahren Sie den Klassennamen oben für die Diagnose auf. Die Store-Seite wird nicht automatisch geöffnet.</string>
+    <string name="diagnostic_open_app">MMover öffnen</string>
+    <string name="diagnostic_policy_heading">Gespeicherter Status automatischer Anfragen (nur lesen)</string>
+    <string name="diagnostic_policy_summary">Sitzungen: %1$d\nNutzung: %2$d Min.\nAn mehreren Tagen genutzt: %3$s\n24-Stunden-Anfragepause aktiv: %4$s\nFrüher abgelehnt: %5$s\nBereits bewertet (lokal): %6$s\nAutomatische Regeln erlauben Anfrage: %7$s</string>
+    <string name="diagnostic_policy_note">Die manuelle Taste verändert diese Zähler und Merker nicht. RuStore hat eigene Limits, die das SDK meldet. Die normale App verwendet weiterhin ihre automatische Bewertungslogik.</string>
+    <string name="diagnostic_yes">Ja</string>
+    <string name="diagnostic_no">Nein</string>
+    <string name="diagnostic_remaining_minutes">noch %1$d Min.</string>
+</resources>

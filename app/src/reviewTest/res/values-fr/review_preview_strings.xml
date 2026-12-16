@@ -1,0 +1,16 @@
+<resources>
+    <string name="review_preview_title">Invitation à donner un avis</string>
+    <string name="review_preview_description">Affichez cette invitation autant de fois que vous le souhaitez, sans durée minimale d’utilisation ni délai.</string>
+    <string name="review_preview_theme">Apparence</string>
+    <string name="review_preview_theme_system">Système</string>
+    <string name="review_preview_theme_light">Clair</string>
+    <string name="review_preview_theme_dark">Sombre</string>
+    <string name="review_preview_show">Afficher l’invitation</string>
+    <string name="review_preview_note">L’invitation ouvre la page de l’application principale MMover dans RuStore. Aucun avis n’est envoyé automatiquement.</string>
+    <string name="review_preview_no_store">Impossible d’ouvrir RuStore ou un navigateur.</string>
+    <string name="review_invitation_title">Partagez votre expérience</string>
+    <string name="review_invitation_message">Votre avis nous aide à améliorer MMover et permet aux autres de découvrir ce que propose l’application.</string>
+    <string name="review_invitation_destination">Ouvre la page de MMover dans RuStore.</string>
+    <string name="review_invitation_open_store">Donner un avis sur RuStore</string>
+    <string name="review_invitation_later">Pas maintenant</string>
+</resources>

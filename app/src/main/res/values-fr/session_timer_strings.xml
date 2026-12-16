@@ -1,0 +1,33 @@
+<resources>
+    <string name="session_timer_label">Minuteur</string>
+    <string name="session_timer_title">Minuteur d’arrêt automatique</string>
+    <string name="session_timer_button">Régler le minuteur d’arrêt</string>
+    <string name="session_timer_hours">Heures</string>
+    <string name="session_timer_minutes">Minutes</string>
+    <string name="session_timer_preset_15">15 min</string>
+    <string name="session_timer_preset_30">30 min</string>
+    <string name="session_timer_preset_60">1 h</string>
+    <string name="session_timer_preset_120">2 h</string>
+    <string name="session_timer_apply">Appliquer</string>
+    <string name="session_timer_off">Désactiver</string>
+    <string name="session_timer_ready">Après le démarrage : %1$s</string>
+    <string name="session_timer_running">Arrêt dans %1$s</string>
+    <string name="session_timer_finished">Temps écoulé. Mouvement arrêté.</string>
+    <string name="session_timer_duration_label">Durée</string>
+    <string name="session_timer_remaining_label">Temps restant</string>
+    <string name="session_timer_completed_label">Minuteur terminé</string>
+    <string name="session_timer_start_hint">Le compte à rebours commence avec le mouvement. La durée choisie est enregistrée.</string>
+    <string name="session_timer_update_hint">Appliquer lance un nouveau compte à rebours dès maintenant.</string>
+    <string name="session_timer_explanation">Les pauses comptent aussi, y compris en mode furtif. Arrêter le mouvement ou quitter l’écran principal termine le compte à rebours.</string>
+    <string name="session_timer_zero_error">Choisissez au moins 1 minute.</string>
+    <string name="session_timer_enabled">Minuteur activé</string>
+    <string name="session_timer_disabled">Minuteur désactivé</string>
+    <string name="session_timer_locked">Minuteur : publicité requise</string>
+    <string name="session_timer_unlock">Continuer</string>
+    <string name="session_timer_unlock_hint">Pour activer ou modifier le minuteur, regardez une publicité afin de le débloquer jusqu’à la fin de la journée.</string>
+    <string name="session_timer_reward_message">Regardez une publicité vidéo pour utiliser le minuteur jusqu’à la fin de la journée. Vous pourrez modifier la durée ou le réactiver sans nouvelle publicité aujourd’hui. Un compte à rebours en cours se terminera comme prévu, même après minuit.</string>
+    <string name="session_timer_reward_granted">Minuteur débloqué pour aujourd’hui. Appuyez sur Démarrer quand vous êtes prêt.</string>
+    <string name="timer_diagnostics_title">Diagnostic du minuteur</string>
+    <string name="timer_diagnostics_hint">Version de test uniquement. Copiez le rapport et envoyez-le au développeur. Les droits d’accès restent inchangés.</string>
+    <string name="timer_diagnostics_copy">Copier</string>
+</resources>

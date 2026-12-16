@@ -1,0 +1,16 @@
+<resources>
+    <string name="review_preview_title">An invitation to review</string>
+    <string name="review_preview_description">Preview the invitation as often as you like. No sessions to complete or waiting periods.</string>
+    <string name="review_preview_theme">Appearance</string>
+    <string name="review_preview_theme_system">System</string>
+    <string name="review_preview_theme_light">Light</string>
+    <string name="review_preview_theme_dark">Dark</string>
+    <string name="review_preview_show">Show invitation</string>
+    <string name="review_preview_note">The invitation opens the main MMover page in RuStore. No review is submitted automatically.</string>
+    <string name="review_preview_no_store">Could not open RuStore or a browser.</string>
+    <string name="review_invitation_title">Share your experience</string>
+    <string name="review_invitation_message">Your review helps improve MMover and lets others know what to expect.</string>
+    <string name="review_invitation_destination">Opens the MMover page in RuStore.</string>
+    <string name="review_invitation_open_store">Review in RuStore</string>
+    <string name="review_invitation_later">Not now</string>
+</resources>

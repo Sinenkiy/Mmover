@@ -1,0 +1,38 @@
+<resources>
+    <!-- Match the controls in Theme.MouseMover.Settings when opened from Main. -->
+    <style name="ThemeOverlay.MouseMover.CycleControls" parent="">
+        <item name="colorAccent">@color/settings_accent</item>
+        <item name="colorControlActivated">@color/settings_accent</item>
+    </style>
+
+    <style name="Widget.MouseMover.CyclePreset" parent="Widget.MouseMover.TimerPreset">
+        <item name="chipStartPadding">4dp</item>
+        <item name="chipEndPadding">4dp</item>
+        <item name="textStartPadding">4dp</item>
+        <item name="textEndPadding">4dp</item>
+    </style>
+
+    <style name="Widget.MouseMover.CycleStep" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <!-- MaterialButton adds the 4dp insets to padding: 14dp around a 20dp icon.
+             The visible circle is 40dp; the touch target remains 48dp. -->
+        <item name="android:padding">10dp</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:scrollbars">none</item>
+        <item name="android:insetLeft">4dp</item>
+        <item name="android:insetRight">4dp</item>
+        <item name="android:insetTop">4dp</item>
+        <item name="android:insetBottom">4dp</item>
+        <item name="backgroundTint">@color/settings_surface</item>
+        <item name="cornerRadius">20dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="iconSize">20dp</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconTint">@color/settings_accent</item>
+    </style>
+</resources>

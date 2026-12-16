@@ -1,0 +1,8 @@
+<resources>
+    <style name="Widget.MouseMover.TimerPreset" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="chipBackgroundColor">@color/session_timer_preset_background</item>
+        <item name="android:textColor">@color/session_timer_preset_text</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="ensureMinTouchTargetSize">true</item>
+    </style>
+</resources>

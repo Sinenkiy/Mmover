@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.MMover.ReviewDiagnostic" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/diagnostic_accent</item>
+        <item name="colorPrimaryVariant">@color/diagnostic_accent</item>
+        <item name="colorOnPrimary">@color/diagnostic_on_accent</item>
+        <item name="colorSecondary">@color/diagnostic_accent</item>
+        <item name="android:windowBackground">?android:attr/colorBackground</item>
+    </style>
+</resources>

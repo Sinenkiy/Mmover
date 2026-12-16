@@ -1,0 +1,4 @@
+<resources>
+    <string name="review_test_app_name" translatable="false">MMover Test</string>
+    <color name="review_test_launcher_background">#303779</color>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <color name="purchase_hero_top">#193E59</color>
+    <color name="purchase_hero_bottom">#223445</color>
+    <color name="purchase_icon_disk">#245478</color>
+    <color name="purchase_icon_body">#D9F0FF</color>
+    <color name="purchase_price_surface">#193E59</color>
+    <color name="purchase_price_border">#427FAD</color>
+</resources>

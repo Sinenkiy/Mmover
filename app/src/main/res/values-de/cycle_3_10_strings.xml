@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cycle_settings_title">Bewegungszyklus</string>
+    <string name="cycle_settings_hint">Gilt beim nächsten Tippen auf „Start“. Im Tarnmodus bleiben die Pausen zufällig.</string>
+    <string name="cycle_settings_apply">Speichern</string>
+    <string name="cycle_settings_open">Bewegungs- und Pausendauer anpassen</string>
+    <string name="cycle_duration_decrease">%1$s verringern</string>
+    <string name="cycle_duration_increase">%1$s erhöhen</string>
+    <string name="cycle_preset_no_pause">Keine Pause</string>
+    <string name="cycle_preset_pause_5_seconds">5 Sek.</string>
+    <string name="cycle_preset_pause_3_minutes">3 Min.</string>
+    <string name="cycle_preset_pause_15_minutes">15 Min.</string>
+</resources>

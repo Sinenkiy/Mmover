@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Set XML drawables before SwitchCompat inflation, including a base-only AAB install. -->
+<androidx.appcompat.widget.SwitchCompat
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@id/switchWidget"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:background="@null"
+    android:clickable="false"
+    android:focusable="false"
+    android:thumb="@drawable/stealth_switch_thumb"
+    app:track="@drawable/stealth_switch_track"
+    app:thumbTint="@color/glass_switch_thumb"
+    app:trackTint="@color/glass_switch_track" />

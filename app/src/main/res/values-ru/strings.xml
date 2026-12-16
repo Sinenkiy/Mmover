@@ -45,7 +45,7 @@
     <string name="email_feedback_subject">Отзыв о приложении Mouse Mover</string>
     <string name="email_chooser_title">Отправить письмо…</string>
     <string name="email_client_not_found">Не найдено ни одного почтового приложения.</string>
-    <string name="share_app_text">Попробуй это классное приложение: %1$s</string>
+    <string name="share_app_text">Попробуйте это классное приложение: %1$s</string>
 
     <string name="common_ok">ОК</string>
     <string name="common_cancel">Отмена</string>

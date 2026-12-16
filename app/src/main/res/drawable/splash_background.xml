@@ -3,10 +3,9 @@
 
     <item android:drawable="@color/splash_screen_background" />
 
-    <item
-        android:width="512dp"
-        android:height="512dp"
-        android:drawable="@drawable/splash_image"
-        android:gravity="center" />
+    <!-- The bitmap is 512 x 512 at mdpi. Bitmap gravity works on API 21 as well. -->
+    <item>
+        <bitmap android:src="@drawable/splash_image" android:gravity="center" />
+    </item>
 
 </layer-list>

@@ -1,0 +1,28 @@
+<resources>
+    <string name="diagnostic_title">MMover · diagnostic RuStore</string>
+    <string name="diagnostic_description">Ce bouton demande le vrai formulaire RuStore sans attendre les conditions locales d’utilisation ou de délai. RuStore peut refuser de l’afficher. Aucun avis n’est envoyé automatiquement.</string>
+    <string name="diagnostic_request">Demander le formulaire RuStore</string>
+    <string name="diagnostic_status_heading">Résultat du SDK</string>
+    <string name="diagnostic_idle">Prêt. Aucune demande envoyée.</string>
+    <string name="diagnostic_preparing">requestReviewFlow : préparation…</string>
+    <string name="diagnostic_launched">launchReviewFlow : appelé. En attente du résultat du SDK.</string>
+    <string name="diagnostic_finished">launchReviewFlow : terminé. Cela ne confirme ni l’affichage du formulaire ni l’envoi d’un avis.</string>
+    <string name="diagnostic_cancelled">Préparation annulée : l’écran a perdu le focus. Revenez et appuyez à nouveau.</string>
+    <string name="diagnostic_timed_out">requestReviewFlow : aucune réponse après 15 secondes. Aucun nouvel essai automatique.</string>
+    <string name="diagnostic_failed">%1$s : %2$s\n%3$s</string>
+    <string name="diagnostic_error_auth">Connectez-vous à RuStore sur cet appareil.</string>
+    <string name="diagnostic_error_missing">RuStore n’est pas installé.</string>
+    <string name="diagnostic_error_outdated">Mettez RuStore à jour sur cet appareil.</string>
+    <string name="diagnostic_error_exists">RuStore indique que ce compte a déjà évalué l’application.</string>
+    <string name="diagnostic_error_limit">RuStore limite les demandes. Patientez ; le bouton ne réinitialise pas cette limite.</string>
+    <string name="diagnostic_error_banned">RuStore signale le blocage du compte ou de l’application.</string>
+    <string name="diagnostic_error_info">RuStore a refusé ReviewInfo. Appuyez à nouveau pour préparer une nouvelle demande.</string>
+    <string name="diagnostic_error_other">Erreur du SDK. Conservez le nom de classe ci-dessus pour le diagnostic. La page du magasin ne s’ouvre pas automatiquement.</string>
+    <string name="diagnostic_open_app">Ouvrir MMover</string>
+    <string name="diagnostic_policy_heading">État enregistré des demandes automatiques (lecture seule)</string>
+    <string name="diagnostic_policy_summary">Sessions : %1$d\nUtilisation : %2$d min\nUtilisé sur plusieurs jours : %3$s\nDélai de 24 heures actif : %4$s\nRefus antérieur : %5$s\nDéjà évalué (indicateur local) : %6$s\nRègles automatiques autorisant la demande : %7$s</string>
+    <string name="diagnostic_policy_note">Le bouton manuel ne modifie pas ces compteurs ou indicateurs. RuStore applique ses propres limites, signalées par le SDK. L’application normale conserve sa logique de demande automatique.</string>
+    <string name="diagnostic_yes">Oui</string>
+    <string name="diagnostic_no">Non</string>
+    <string name="diagnostic_remaining_minutes">%1$d min restantes</string>
+</resources>

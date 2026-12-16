@@ -1,0 +1,28 @@
+<resources>
+    <string name="diagnostic_title">MMover · диагностика RuStore</string>
+    <string name="diagnostic_description">Кнопка запрашивает настоящее окно оценки RuStore без ожидания сеансов и локальных пауз. RuStore может отказать в показе. Оценка автоматически не отправляется.</string>
+    <string name="diagnostic_request">Запросить окно RuStore</string>
+    <string name="diagnostic_status_heading">Результат SDK</string>
+    <string name="diagnostic_idle">Готово к проверке. Запрос ещё не отправлялся.</string>
+    <string name="diagnostic_preparing">requestReviewFlow: подготовка…</string>
+    <string name="diagnostic_launched">launchReviewFlow: вызван. Ожидание результата SDK.</string>
+    <string name="diagnostic_finished">launchReviewFlow: завершён. Это не подтверждает показ формы или отправку оценки.</string>
+    <string name="diagnostic_cancelled">Подготовка отменена: экран потерял фокус. Вернитесь и нажмите кнопку для новой попытки.</string>
+    <string name="diagnostic_timed_out">requestReviewFlow: ответа нет в течение 15 секунд. Автоматического повтора нет.</string>
+    <string name="diagnostic_failed">%1$s: %2$s\n%3$s</string>
+    <string name="diagnostic_error_auth">Войдите в аккаунт RuStore на этом устройстве.</string>
+    <string name="diagnostic_error_missing">RuStore не установлен.</string>
+    <string name="diagnostic_error_outdated">Обновите RuStore на этом устройстве.</string>
+    <string name="diagnostic_error_exists">RuStore сообщает, что этот аккаунт уже оценил приложение.</string>
+    <string name="diagnostic_error_limit">RuStore ограничил частоту запросов. Нужно подождать; кнопка не сбрасывает лимит магазина.</string>
+    <string name="diagnostic_error_banned">RuStore сообщает о блокировке аккаунта или приложения.</string>
+    <string name="diagnostic_error_info">RuStore отклонил ReviewInfo. Новое нажатие кнопки подготовит свежий запрос.</string>
+    <string name="diagnostic_error_other">Ошибка SDK. Сохраните указанное выше имя класса для диагностики; страница магазина автоматически не открывается.</string>
+    <string name="diagnostic_open_app">Открыть MMover</string>
+    <string name="diagnostic_policy_heading">Состояние автоматического запроса (только чтение)</string>
+    <string name="diagnostic_policy_summary">Сеансы: %1$d\nАктивность: %2$d мин\nИспользование в разные дни: %3$s\nДействует пауза запроса на 24 часа: %4$s\nРанее выбран отказ: %5$s\nОценка уже оставлена (локальный флаг): %6$s\nАвтоматическая политика разрешает запрос: %7$s</string>
+    <string name="diagnostic_policy_note">Ручная кнопка не меняет эти счётчики и флаги. У RuStore собственные ограничения: их сообщает SDK. Обычный экран приложения по-прежнему использует штатную логику автоматической оценки.</string>
+    <string name="diagnostic_yes">Да</string>
+    <string name="diagnostic_no">Нет</string>
+    <string name="diagnostic_remaining_minutes">осталось %1$d мин</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cycle_settings_title">Movement cycle</string>
+    <string name="cycle_settings_hint">Applies the next time you press Start. Stealth mode keeps its random pauses.</string>
+    <string name="cycle_settings_apply">Save</string>
+    <string name="cycle_settings_open">Adjust movement and pause durations</string>
+    <string name="cycle_duration_decrease">Decrease %1$s</string>
+    <string name="cycle_duration_increase">Increase %1$s</string>
+    <string name="cycle_preset_no_pause">No pause</string>
+    <string name="cycle_preset_pause_5_seconds">5 sec</string>
+    <string name="cycle_preset_pause_3_minutes">3 min</string>
+    <string name="cycle_preset_pause_15_minutes">15 min</string>
+</resources>

@@ -13,6 +13,7 @@ import android.graphics.Shader
 import android.util.AttributeSet
 import android.util.Log
 import android.view.View
+import androidx.core.content.ContextCompat
 import androidx.core.view.doOnLayout
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.lifecycleScope
@@ -49,6 +50,15 @@ class MovingBackgroundView(context: Context, attrs: AttributeSet?) : View(contex
     private var currentBackgroundKey: String? = null
 
     private var isPowerSavingMode: Boolean = false
+    private var calmBackgroundEnabled = false
+    private val calmBackgroundColor = ContextCompat.getColor(context, R.color.main_calm_background)
+
+    /** Presentation only: retain the prepared bitmap and the existing motion loop. */
+    fun setCalmBackground(enabled: Boolean) {
+        if (calmBackgroundEnabled == enabled) return
+        calmBackgroundEnabled = enabled
+        invalidate()
+    }
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
@@ -290,6 +300,11 @@ class MovingBackgroundView(context: Context, attrs: AttributeSet?) : View(contex
             return
         }
 
+        if (calmBackgroundEnabled && !isMoving) {
+            canvas.drawColor(calmBackgroundColor)
+            return
+        }
+
         bitmap?.let { bmp ->
             tileShader?.let { shader ->
                 tileMatrix.setTranslate(-bitmapX, -bitmapY)
@@ -307,6 +322,7 @@ class MovingBackgroundView(context: Context, attrs: AttributeSet?) : View(contex
     fun startMovement() {
         if (isMoving || !isAttachedToWindow || isPowerSavingMode) return
         isMoving = true
+        invalidate()
 
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
         val backgroundKey = prefs.getString("animation_style", "background_blocks_large")
@@ -365,6 +381,7 @@ class MovingBackgroundView(context: Context, attrs: AttributeSet?) : View(contex
         isMoving = false
         choreographer.removeFrameCallback(movementFrame)
         lastFrameTime = 0L
+        invalidate()
     }
 
     fun setPowerSavingMode(enabled: Boolean) {

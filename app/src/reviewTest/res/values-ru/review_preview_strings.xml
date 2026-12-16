@@ -1,0 +1,16 @@
+<resources>
+    <string name="review_preview_title">Приглашение к оценке</string>
+    <string name="review_preview_description">Проверяйте приглашение сколько угодно. Без накопления сеансов и ожиданий.</string>
+    <string name="review_preview_theme">Оформление</string>
+    <string name="review_preview_theme_system">Система</string>
+    <string name="review_preview_theme_light">Светлая</string>
+    <string name="review_preview_theme_dark">Тёмная</string>
+    <string name="review_preview_show">Показать приглашение</string>
+    <string name="review_preview_note">Из приглашения открывается страница основного MMover в RuStore. Оценка автоматически не отправляется.</string>
+    <string name="review_preview_no_store">Не удалось открыть RuStore или браузер.</string>
+    <string name="review_invitation_title">Поделитесь впечатлениями</string>
+    <string name="review_invitation_message">Ваш отзыв поможет улучшить MMover и подскажет другим, чего ждать от приложения.</string>
+    <string name="review_invitation_destination">Откроется страница MMover в RuStore.</string>
+    <string name="review_invitation_open_store">Оценить в RuStore</string>
+    <string name="review_invitation_later">Не сейчас</string>
+</resources>

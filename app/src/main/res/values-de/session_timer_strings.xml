@@ -1,0 +1,33 @@
+<resources>
+    <string name="session_timer_label">Timer</string>
+    <string name="session_timer_title">Abschalttimer</string>
+    <string name="session_timer_button">Stopp-Timer einstellen</string>
+    <string name="session_timer_hours">Stunden</string>
+    <string name="session_timer_minutes">Minuten</string>
+    <string name="session_timer_preset_15">15 Min.</string>
+    <string name="session_timer_preset_30">30 Min.</string>
+    <string name="session_timer_preset_60">1 Std.</string>
+    <string name="session_timer_preset_120">2 Std.</string>
+    <string name="session_timer_apply">Übernehmen</string>
+    <string name="session_timer_off">Ausschalten</string>
+    <string name="session_timer_ready">Nach dem Start: %1$s</string>
+    <string name="session_timer_running">Stopp in %1$s</string>
+    <string name="session_timer_finished">Zeit abgelaufen. Bewegung gestoppt.</string>
+    <string name="session_timer_duration_label">Dauer</string>
+    <string name="session_timer_remaining_label">Verbleibende Zeit</string>
+    <string name="session_timer_completed_label">Timer abgelaufen</string>
+    <string name="session_timer_start_hint">Der Countdown beginnt mit der Bewegung. Die gewählte Dauer wird gespeichert.</string>
+    <string name="session_timer_update_hint">Übernehmen startet einen neuen Countdown ab jetzt.</string>
+    <string name="session_timer_explanation">Pausen zählen mit, auch im Stealth-Modus. Das Stoppen der Bewegung oder Verlassen des Hauptbildschirms beendet den Countdown.</string>
+    <string name="session_timer_zero_error">Wählen Sie mindestens 1 Minute.</string>
+    <string name="session_timer_enabled">Timer eingeschaltet</string>
+    <string name="session_timer_disabled">Timer ausgeschaltet</string>
+    <string name="session_timer_locked">Timer: Mit Werbung freischalten</string>
+    <string name="session_timer_unlock">Weiter</string>
+    <string name="session_timer_unlock_hint">Sehen Sie sich Werbung an, um den Timer bis zum Ende des heutigen Tages zu aktivieren oder zu ändern.</string>
+    <string name="session_timer_reward_message">Sehen Sie sich ein Werbevideo an, um den Abschalttimer bis zum Ende des heutigen Tages zu nutzen. Sie können heute die Dauer ändern oder den Timer erneut aktivieren, ohne weitere Werbung anzusehen. Ein laufender Countdown endet auch nach Mitternacht wie geplant.</string>
+    <string name="session_timer_reward_granted">Timer für heute freigeschaltet. Tippen Sie auf Starten, wenn Sie bereit sind.</string>
+    <string name="timer_diagnostics_title">Timer-Diagnose</string>
+    <string name="timer_diagnostics_hint">Nur für die Testversion. Kopieren Sie den Bericht und senden Sie ihn an den Entwickler. Der Zugriff bleibt unverändert.</string>
+    <string name="timer_diagnostics_copy">Kopieren</string>
+</resources>

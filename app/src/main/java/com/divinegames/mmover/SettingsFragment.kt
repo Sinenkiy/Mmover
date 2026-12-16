@@ -6,14 +6,14 @@ import androidx.preference.DropDownPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SeekBarPreference
-import java.util.concurrent.TimeUnit
+import androidx.core.app.ActivityCompat
 
 class SettingsFragment : PreferenceFragmentCompat() {
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.preferences, rootKey)
 
-        val brightnessPref = findPreference<SeekBarPreference>("brightness")?.apply {
+        findPreference<SeekBarPreference>("brightness")?.apply {
             // начальная подпись
             summary = "${value} %"
 
@@ -32,18 +32,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
         }
 
         setupSeekBarListener(
-            key = "active_duration",
-            format = "%d sec",
-            formatter = { value -> "$value ${getString(R.string.seconds_abbreviation_single)}" }
-        )
-        setupSeekBarListener(
-            key = "pause_duration",
-            format = "",
-            // Умножаем значение (0-180) на 5, чтобы получить реальные секунды (0-900)
-            formatter = { value -> formatSecondsToMmSs(value * 5) }
-        )
-
-        setupSeekBarListener(
             key = "movement_speed",
             format = getString(R.string.speed_summary)
         )
@@ -60,7 +48,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
 
                 if (newLanguage != oldLanguage) {
                     LocaleHelper.setNewLocale(requireContext(), newLanguage)
-                    activity?.recreate()
+                    ActivityCompat.recreate(requireActivity())
                 }
                 true
             }
@@ -98,7 +86,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
     }
 
     private fun updatePreferenceSummaries() {
-        val prefs = preferenceManager.sharedPreferences ?: return
 
         // 1. Обновляем подпись для Языка
         findPreference<DropDownPreference>("language")?.apply {
@@ -144,14 +131,4 @@ class SettingsFragment : PreferenceFragmentCompat() {
         seekBarPreference?.summary = formatter?.invoke(initialValue) ?: String.format(format, initialValue)
     }
 
-    private fun formatSecondsToMmSs(seconds: Int): String {
-        val minutes = TimeUnit.SECONDS.toMinutes(seconds.toLong())
-        val remainingSeconds = seconds - TimeUnit.MINUTES.toSeconds(minutes)
-        // Получаем правильные сокращения для текущего языка
-        val minText = getString(R.string.minutes_abbreviation)
-        val secText = getString(R.string.seconds_abbreviation)
-
-        // Используем переменные minText и secText в строке форматирования
-        return String.format("%02d %s %02d %s", minutes, minText, remainingSeconds, secText)
-    }
 }

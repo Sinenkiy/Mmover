@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cycle_settings_title">Cycle de mouvement</string>
+    <string name="cycle_settings_hint">Les changements seront appliqués au prochain appui sur « Démarrer ». Le mode furtif conserve ses pauses aléatoires.</string>
+    <string name="cycle_settings_apply">Enregistrer</string>
+    <string name="cycle_settings_open">Régler la durée du mouvement et de la pause</string>
+    <string name="cycle_duration_decrease">Diminuer : %1$s</string>
+    <string name="cycle_duration_increase">Augmenter : %1$s</string>
+    <string name="cycle_preset_no_pause">Sans pause</string>
+    <string name="cycle_preset_pause_5_seconds">5 s</string>
+    <string name="cycle_preset_pause_3_minutes">3 min</string>
+    <string name="cycle_preset_pause_15_minutes">15 min</string>
+</resources>

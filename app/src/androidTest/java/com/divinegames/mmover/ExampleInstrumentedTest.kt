@@ -19,6 +19,6 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.divinegames.mousemover", appContext.packageName)
+        assertEquals("com.divinegames.mmover", appContext.packageName)
     }
 }

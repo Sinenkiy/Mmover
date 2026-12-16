@@ -2,57 +2,49 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/onboarding_container" android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="@color/settings_surface">
-    <androidx.core.widget.NestedScrollView android:id="@+id/onboardingScroll"
+    <com.divinegames.mmover.GuidePagerScrollView android:id="@+id/onboardingScroll"
         android:layout_width="0dp" android:layout_height="0dp" android:fillViewport="true"
         android:scrollbars="vertical" android:fadeScrollbars="false"
         app:layout_constraintWidth_max="560dp" app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/scrollHint">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:padding="24dp">
-            <TextView android:id="@+id/titleTextView" style="@style/HelpHeadline"
-                android:text="@string/app_name" />
-            <TextView style="@style/HelpBody" android:layout_marginTop="8dp"
-                android:text="@string/help_intro" />
-            <ImageView android:id="@+id/descriptionImageView" android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp" android:layout_marginBottom="20dp" android:adjustViewBounds="true"
-                android:scaleType="fitCenter" android:src="@drawable/onboarding_glass"
-                android:importantForAccessibility="no" android:contentDescription="@null" />
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="vertical" android:padding="20dp" android:background="@drawable/glass_panel">
-                <TextView style="@style/HelpQuestion" android:text="@string/help_compatibility_title" />
-                <TextView android:id="@+id/descriptionTextView" style="@style/HelpBody"
-                    android:layout_marginTop="8dp" android:text="@string/help_compatibility" />
-            </LinearLayout>
-            <TextView style="@style/HelpQuestion" android:layout_marginTop="24dp"
-                android:text="@string/help_steps_title" />
-            <TextView android:id="@+id/releaseNotesTextView" style="@style/HelpBody"
-                android:layout_marginTop="12dp" android:text="@string/help_steps" />
-            <com.google.android.material.button.MaterialButton android:id="@+id/faqButton"
+        app:layout_constraintBottom_toTopOf="@id/onboardingFooter">
+        <com.divinegames.mmover.GuideContentView android:id="@+id/guideContent"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </com.divinegames.mmover.GuidePagerScrollView>
+    <LinearLayout android:id="@+id/onboardingFooter"
+        android:layout_width="0dp" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp"
+        android:paddingBottom="8dp" android:background="@color/settings_surface"
+        app:layout_constraintWidth_max="560dp" app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent">
+        <FrameLayout android:id="@+id/onboardingActions"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp">
+            <com.google.android.material.button.MaterialButton android:id="@+id/previousButton"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:minHeight="48dp" android:layout_marginTop="12dp"
-                android:text="@string/menu_faq" android:textAllCaps="false"
-                android:textColor="@color/settings_accent" app:icon="@drawable/ic_help_circle"
-                app:iconTint="@color/settings_accent" app:iconGravity="textStart" />
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
-    <com.google.android.material.button.MaterialButton android:id="@+id/scrollHint"
-        style="@style/Widget.MaterialComponents.Button.TextButton"
-        android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="48dp"
-        android:text="@string/help_scroll_more" android:textAllCaps="false"
-        android:textColor="@color/settings_accent"
-        app:icon="@drawable/ic_help_expand" app:iconTint="@color/settings_accent"
-        app:iconGravity="textEnd" app:layout_constraintWidth_max="512dp"
-        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/startButton" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/startButton"
-        android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="56dp"
-        android:layout_marginStart="24dp" android:layout_marginEnd="24dp" android:layout_marginTop="12dp" android:layout_marginBottom="12dp"
-        android:text="@string/start_button" android:textSize="20sp" android:textStyle="bold"
-        android:textAllCaps="false" android:textColor="@color/glass_action_text"
-        app:backgroundTint="@color/super_blue" app:cornerRadius="24dp"
-        app:layout_constraintWidth_max="512dp" app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent" />
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:layout_gravity="start|center_vertical"
+                android:minWidth="48dp" android:minHeight="48dp"
+                android:padding="12dp" android:paddingStart="12dp" android:paddingEnd="12dp"
+                android:insetTop="0dp" android:insetBottom="0dp"
+                android:insetLeft="0dp" android:insetRight="0dp"
+                android:contentDescription="@string/back_button"
+                android:scrollbars="none"
+                app:icon="@drawable/ic_arrow_back" app:iconSize="24dp"
+                app:iconPadding="0dp" app:iconGravity="textStart"
+                app:iconTint="@color/settings_accent" app:cornerRadius="24dp" />
+            <TextView android:id="@+id/pageCounter" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:minHeight="48dp"
+                android:layout_gravity="center" android:gravity="center"
+                android:layout_marginStart="56dp" android:layout_marginEnd="56dp"
+                android:textSize="14sp" android:textColor="@color/glass_secondary_text"
+                android:accessibilityLiveRegion="polite" />
+        </FrameLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/startButton"
+            style="@style/Widget.MouseMover.PrimaryAction"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="64dp" android:gravity="center"
+            android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:paddingTop="14dp" android:paddingBottom="14dp"
+            android:text="@string/guide_next" app:cornerRadius="24dp" />
+    </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

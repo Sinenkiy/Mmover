@@ -1,0 +1,9 @@
+<resources>
+    <color name="review_card_top">#293C4E</color>
+    <color name="review_card_bottom">#1E2D3B</color>
+    <color name="review_card_edge">#6D6045</color>
+    <color name="review_cta_fill">#FFD479</color>
+    <color name="review_cta_ink">#302205</color>
+    <color name="review_cta_disabled_fill">#3D4852</color>
+    <color name="review_cta_disabled_ink">#BCC5CD</color>
+</resources>

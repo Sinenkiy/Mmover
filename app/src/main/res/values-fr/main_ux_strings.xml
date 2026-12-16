@@ -1,0 +1,8 @@
+<resources>
+    <string name="main_calm_background_title">Fond apaisant avant le démarrage</string>
+    <string name="main_calm_background_summary">Un fond bleu apaisant à l’arrêt. Le motif choisi apparaît pendant le mouvement.</string>
+    <string name="main_ready">Tout est prêt</string>
+    <string name="main_sensor_hint">Posez la souris sur l’écran. Gardez l’application ouverte.</string>
+    <string name="main_back_to_exit">Appuyez à nouveau sur Retour pour quitter.</string>
+    <string name="main_waiting_status">Pause %1$02d:%2$02d\n%3$s</string>
+</resources>

@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="88dp" android:height="88dp"
+    android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#1D415E"
+        android:pathData="M25,0 H71 Q96,0 96,25 V71 Q96,96 71,96 H25 Q0,96 0,71 V25 Q0,0 25,0 Z" />
+    <!-- Center the mouse from ic_purchase_mouse on the tile, keeping its aspect ratio. -->
+    <group android:pivotX="56" android:pivotY="44.5"
+        android:translateX="-8" android:translateY="3.5"
+        android:scaleX="0.86" android:scaleY="0.86">
+        <path android:fillColor="@android:color/transparent" android:strokeColor="#83CFFC"
+            android:strokeWidth="2.8" android:strokeLineCap="round"
+            android:pathData="M56,14C43,14 36,24 36,36L36,54C36,67 44,75 56,75C68,75 76,67 76,54L76,36C76,24 69,14 56,14Z M56,15V29M36,38H76" />
+        <path android:fillColor="#83CFFC"
+            android:pathData="M53,26Q53,23 56,23Q59,23 59,26L59,32Q59,35 56,35Q53,35 53,32Z" />
+    </group>
+</vector>

@@ -1,5 +1,7 @@
 package com.divinegames.mmover
 
+import android.content.Context
+import android.content.Intent
 import android.graphics.Rect
 import android.os.Bundle
 import android.widget.Button
@@ -13,6 +15,13 @@ import com.divinegames.mmover.databinding.ActivityInfoBinding
 import com.divinegames.mmover.databinding.ItemFaqBinding
 
 class InfoActivity : BaseActivity() {
+    companion object {
+        internal const val EXTRA_HOW_TO_USE = "show_how_to_use"
+        fun howToUseIntent(context: Context) = Intent(context, InfoActivity::class.java)
+            .putExtra(EXTRA_HOW_TO_USE, true)
+            .putExtra("EXTRA_TITLE_RES_ID", R.string.guide_how_to_use)
+    }
+
     private lateinit var binding: ActivityInfoBinding
     private var manualReview: ManualReviewController? = null
     private var resumed = false
@@ -30,7 +39,9 @@ class InfoActivity : BaseActivity() {
         binding.infoToolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         val textResId = intent.getIntExtra("EXTRA_TEXT_RES_ID", 0)
-        val isFaq = textResId == R.string.faq_text
+        val isGuide = intent.getBooleanExtra(EXTRA_HOW_TO_USE, false)
+        val isFaq = !isGuide && textResId == R.string.faq_text
+        binding.repeatGuide.isVisible = isGuide
         binding.faqIntro.isVisible = isFaq
         binding.faqList.isVisible = isFaq
         binding.versionText.isVisible = isFaq
@@ -43,10 +54,28 @@ class InfoActivity : BaseActivity() {
             ViewCompat.setAccessibilityHeading(binding.reviewTitle, true)
             manualReview = ManualReviewController(
                 ReviewPolicy(PreferenceReviewStore(this)), MainThreadScheduler(),
-                RuStoreReviewGateway(applicationContext, detailedErrors = true), ::renderReview,
-                openStore = ::openMmoverReviewPage
+                createReviewGateway(applicationContext, detailedErrors = true), ::renderReview,
+                openStore = ::openMmoverReviewPage,
+                nativeReviewAvailable = supportsNativeMmoverReview(packageName)
             )
             binding.rateAppButton.setOnClickListener { manualReview?.request() }
+        } else if (isGuide) {
+            // Repeatable help never writes onboarding completion or unfinished page state.
+            repeat(3) { page ->
+                binding.repeatGuide.addView(GuideContentView(this).apply {
+                    isSaveFromParentEnabled = false
+                    showPage(page)
+                })
+            }
+            binding.repeatGuide.addView(GuideContentView(this).apply { showTroubleshooting() })
+            binding.repeatGuide.addView(layoutInflater.inflate(
+                R.layout.view_guide_faq_button, binding.repeatGuide, false).apply {
+                setOnClickListener {
+                    startActivity(Intent(this@InfoActivity, InfoActivity::class.java)
+                        .putExtra("EXTRA_TITLE_RES_ID", R.string.menu_faq)
+                        .putExtra("EXTRA_TEXT_RES_ID", R.string.faq_text))
+                }
+            })
         } else {
             val imageResId = intent.getIntExtra("EXTRA_IMAGE_RES_ID", 0)
             binding.infoImageView.isVisible = imageResId != 0
@@ -70,6 +99,7 @@ class InfoActivity : BaseActivity() {
                 ReviewFailure.STORE_MISSING -> R.string.manual_review_missing
                 ReviewFailure.LOGIN_REQUIRED -> R.string.manual_review_login
                 ReviewFailure.STORE_OUTDATED -> R.string.manual_review_outdated
+                ReviewFailure.UNSUPPORTED_OS -> R.string.manual_review_unsupported
                 else -> R.string.manual_review_unavailable
             }
             else -> null

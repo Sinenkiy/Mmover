@@ -31,10 +31,12 @@ internal class MainAdsController(
     onReward: () -> Unit,
     onStateChanged: () -> Unit,
     onMessage: (Int) -> Unit,
-    onFullscreenAd: () -> Unit = {}
+    onFullscreenAd: () -> Unit = {},
+    private val permanentAccess: () -> Boolean = { false }
 ) {
     internal val requestPolicy = AdRequestPolicy()
     private var closed = false
+    private var paidAccess = permanentAccess()
     private var resumed = false
     private var sdkStarted = false
     private var sdkReady = false
@@ -59,8 +61,8 @@ internal class MainAdsController(
     val isFullscreenShowing: Boolean get() = session != null
     private var messageCallback: ((Int) -> Unit)? = onMessage
 
-    // Preserve the Russian production configuration, including its demo top slot.
-    private val topId = "demo-banner-yandex"
+    // Both banners and the rewarded placement use demo inventory in debug builds.
+    private val topId = if (BuildConfig.DEBUG) "demo-banner-yandex" else "R-M-17944676-1"
     private val bottomId = if (BuildConfig.DEBUG) "demo-banner-yandex" else "R-M-17944676-2"
     private val rewardedId = if (BuildConfig.DEBUG) "demo-rewarded-yandex" else "R-M-17944676-3"
 
@@ -80,9 +82,12 @@ internal class MainAdsController(
         else -> RewardedAdState.UNAVAILABLE
     }
 
-    fun initialize() { if (!closed) requestPolicy.consentReady = true }
-    private fun allowed() = !closed && requestPolicy.isAllowed(true, false)
-    private fun accepts(token: Int) = !closed && requestPolicy.acceptsResult(token, true, false)
+    fun initialize() {
+        if (!closed) requestPolicy.consentReady = true
+        if (paidAccess) { topContainer.visibility = View.GONE; bottomContainer.visibility = View.GONE }
+    }
+    private fun allowed() = !closed && !paidAccess && !permanentAccess() && requestPolicy.isAllowed(true, false)
+    private fun accepts(token: Int) = allowed() && requestPolicy.acceptsResult(token, true, false)
     private fun canRequest() = resumed && allowed() && !activity.isFinishing && !activity.isDestroyed
 
     fun onResume() {
@@ -106,6 +111,12 @@ internal class MainAdsController(
             sdkStarted = true
             val token = requestPolicy.generation
             try {
+                // Apply the same restrictions to every user before the first ad request.
+                // A failed privacy configuration must leave the SDK unavailable.
+                YandexAds.setAgeRestricted(true)
+                YandexAds.setUserConsent(false)
+                YandexAds.setLocationTracking(false)
+                YandexAds.setAppAdAnalyticsReporting(false)
                 YandexAds.initialize(activity.applicationContext) {
                     activity.runOnUiThread {
                         if (accepts(token)) {
@@ -134,39 +145,52 @@ internal class MainAdsController(
 
     private fun setupBanner(isTop: Boolean) {
         val container = if (isTop) topContainer else bottomContainer
+        val slot = if (isTop) "top" else "bottom"
+        val adUnitId = if (isTop) topId else bottomId
+        val widthPx = container.width.takeIf { it > 0 } ?: activity.resources.displayMetrics.widthPixels
+        val widthDp = (widthPx / activity.resources.displayMetrics.density).toInt().coerceAtLeast(1)
+        val logLabel = "banner slot=$slot unit=$adUnitId widthDp=$widthDp"
         val token = requestPolicy.generation
         var banner: BannerAdView? = null
         try {
             banner = BannerAdView(activity)
             val view = banner
-            val adUnitId = if (isTop) topId else bottomId
-            val width = (container.width.takeIf { it > 0 } ?: activity.resources.displayMetrics.widthPixels)
-            view.setAdSize(BannerAdSize.sticky(activity,
-                (width / activity.resources.displayMetrics.density).toInt().coerceAtLeast(1)))
+            view.setAdSize(BannerAdSize.sticky(activity, widthDp))
+            var attempt = 0
+            var firstImpression = true
             val schedule = BannerRefreshController(MainThreadScheduler(),
-                BannerTimingRegistry.slot(activity, if (isTop) "top" else "bottom"),
+                BannerTimingRegistry.slot(activity, slot),
                 sdkOwnsRefresh = true, canLoad = ::canRequest,
                 load = {
+                    attempt++
+                    Log.i("MainAds", "$logLabel request attempt=$attempt")
                     try { view.loadAd(AdRequest.Builder(adUnitId).build()) }
                     catch (error: Exception) {
                         (if (isTop) topSchedule else bottomSchedule)?.failed()
-                        Log.w("MainAds", "banner request failed: ${error.message}")
+                        Log.w("MainAds", "$logLabel request failed: ${error.javaClass.simpleName}")
                     }
                 })
             if (isTop) { top = view; topSchedule = schedule } else { bottom = view; bottomSchedule = schedule }
             view.setBannerAdEventListener(object : BannerAdEventListener {
                 override fun onAdLoaded() {
                     if (!accepts(token)) return
+                    val alreadyLoaded = if (isTop) topLoaded else bottomLoaded
+                    if (!alreadyLoaded) Log.i("MainAds", "$logLabel loaded")
                     if (isTop) topLoaded = true else bottomLoaded = true
                     schedule.loaded()
                 }
                 override fun onAdFailedToLoad(error: AdRequestError) {
                     if (!accepts(token)) return
                     schedule.failed()
-                    Log.w("MainAds", "banner load: ${error.code}, ${error.description}")
+                    Log.w("MainAds", "$logLabel load failed code=${error.code}")
                 }
                 override fun onImpression(impressionData: ImpressionData?) {
-                    if (accepts(token)) schedule.impression()
+                    if (!accepts(token)) return
+                    if (firstImpression) {
+                        firstImpression = false
+                        Log.i("MainAds", "$logLabel impression")
+                    }
+                    schedule.impression()
                 }
                 override fun onAdClicked() {}
             })
@@ -174,7 +198,7 @@ internal class MainAdsController(
         } catch (error: Exception) {
             banner?.setBannerAdEventListener(null)
             banner?.destroy()
-            Log.w("MainAds", "banner initialization failed: ${error.message}")
+            Log.w("MainAds", "$logLabel initialization failed: ${error.javaClass.simpleName}")
         }
     }
 
@@ -273,25 +297,41 @@ internal class MainAdsController(
         showing = null
     }
 
-    fun close() {
-        if (closed) return
-        closed = true
-        resumed = false
-        requestPolicy.close()
-        topSchedule?.close()
-        bottomSchedule?.close()
+    fun setPaidAccess(owned: Boolean) {
+        if (closed || owned == paidAccess) return
+        paidAccess = owned
+        requestPolicy.invalidate()
+        releaseAds()
+        // An initialization callback from the previous generation must never revive ads.
+        sdkStarted = false; sdkReady = false; sdkFailed = false
+        topContainer.visibility = if (owned) View.GONE else View.VISIBLE
+        bottomContainer.visibility = if (owned) View.GONE else View.VISIBLE
+        stateCallback?.invoke()
+        if (!owned) resumeAds()
+    }
+
+    private fun releaseAds() {
+        topSchedule?.close(); bottomSchedule?.close()
+        topSchedule = null; bottomSchedule = null
         listOfNotNull(top, bottom).forEach {
             it.setBannerAdEventListener(null)
             (it.parent as? ViewGroup)?.removeView(it)
             it.destroy()
         }
         top = null; bottom = null
-        loader?.cancelLoading()
-        loader = null
-        rewarded?.setAdEventListener(null)
-        rewarded = null
+        topLoaded = false; bottomLoaded = false; bannersInitialized = false
+        loader?.cancelLoading(); loader = null
+        rewarded?.setAdEventListener(null); rewarded = null
         endPresentation()
-        loading = false
+        loading = false; loadFailed = false; lastError = null
+    }
+
+    fun close() {
+        if (closed) return
+        closed = true
+        resumed = false
+        requestPolicy.close()
+        releaseAds()
         rewardCallback = null; stateCallback = null; messageCallback = null; fullscreenCallback = null
     }
 }

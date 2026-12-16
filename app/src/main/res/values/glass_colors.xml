@@ -1,4 +1,5 @@
 <resources>
+    <color name="main_calm_background">#DCEBF6</color>
     <color name="glass_header">#176B9F</color>
     <color name="glass_header_text">#FFFFFF</color>
     <color name="glass_top">#F5F9FCFF</color>

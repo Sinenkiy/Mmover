@@ -1,0 +1,28 @@
+<resources>
+    <string name="diagnostic_title">MMover · RuStore diagnostics</string>
+    <string name="diagnostic_description">This button requests the real RuStore rating form, bypassing the local session and waiting rules. RuStore can still refuse to show it. No rating is sent automatically.</string>
+    <string name="diagnostic_request">Request RuStore review form</string>
+    <string name="diagnostic_status_heading">SDK result</string>
+    <string name="diagnostic_idle">Ready. No request sent yet.</string>
+    <string name="diagnostic_preparing">requestReviewFlow: preparing…</string>
+    <string name="diagnostic_launched">launchReviewFlow: called. Waiting for the SDK result.</string>
+    <string name="diagnostic_finished">launchReviewFlow: completed. This does not confirm that the form was shown or that a rating was submitted.</string>
+    <string name="diagnostic_cancelled">Preparation cancelled because the screen lost focus. Return and press the button to try again.</string>
+    <string name="diagnostic_timed_out">requestReviewFlow: no response within 15 seconds. No automatic retry.</string>
+    <string name="diagnostic_failed">%1$s: %2$s\n%3$s</string>
+    <string name="diagnostic_error_auth">Sign in to RuStore on this device.</string>
+    <string name="diagnostic_error_missing">RuStore is not installed.</string>
+    <string name="diagnostic_error_outdated">Update RuStore on this device.</string>
+    <string name="diagnostic_error_exists">RuStore reports that this account has already reviewed the app.</string>
+    <string name="diagnostic_error_limit">RuStore has limited requests. Wait; this button cannot reset the store limit.</string>
+    <string name="diagnostic_error_banned">RuStore reports that the account or app is blocked.</string>
+    <string name="diagnostic_error_info">RuStore rejected ReviewInfo. A new button press prepares a fresh request.</string>
+    <string name="diagnostic_error_other">SDK error. Keep the class name above for diagnosis; no store page is opened automatically.</string>
+    <string name="diagnostic_open_app">Open MMover</string>
+    <string name="diagnostic_policy_heading">Saved automatic-review state (read only)</string>
+    <string name="diagnostic_policy_summary">Sessions: %1$d\nActivity: %2$d min\nUsed on different days: %3$s\n24-hour request backoff active: %4$s\nPrevious opt-out: %5$s\nAlready reviewed (local flag): %6$s\nAutomatic policy permits a request: %7$s</string>
+    <string name="diagnostic_policy_note">The manual button does not change these counters or flags. RuStore has its own limits, which are reported by the SDK. The regular app still uses its normal automatic-review policy.</string>
+    <string name="diagnostic_yes">Yes</string>
+    <string name="diagnostic_no">No</string>
+    <string name="diagnostic_remaining_minutes">%1$d min remaining</string>
+</resources>

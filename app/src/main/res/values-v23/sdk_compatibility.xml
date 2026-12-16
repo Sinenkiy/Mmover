@@ -1,0 +1,4 @@
+<resources>
+    <color name="settings_status_bar">@color/settings_surface</color>
+    <bool name="rustore_sdk_enabled">true</bool>
+</resources>

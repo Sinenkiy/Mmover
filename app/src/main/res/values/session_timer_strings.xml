@@ -1,0 +1,33 @@
+<resources>
+    <string name="session_timer_label">Timer</string>
+    <string name="session_timer_title">Auto-stop timer</string>
+    <string name="session_timer_button">Set auto-stop timer</string>
+    <string name="session_timer_hours">Hours</string>
+    <string name="session_timer_minutes">Minutes</string>
+    <string name="session_timer_preset_15">15 min</string>
+    <string name="session_timer_preset_30">30 min</string>
+    <string name="session_timer_preset_60">1 hr</string>
+    <string name="session_timer_preset_120">2 hr</string>
+    <string name="session_timer_apply">Apply</string>
+    <string name="session_timer_off">Turn off</string>
+    <string name="session_timer_ready">After start: %1$s</string>
+    <string name="session_timer_running">Stops in %1$s</string>
+    <string name="session_timer_finished">Time is up. Movement stopped.</string>
+    <string name="session_timer_duration_label">Duration</string>
+    <string name="session_timer_remaining_label">Time remaining</string>
+    <string name="session_timer_completed_label">Timer finished</string>
+    <string name="session_timer_start_hint">The countdown starts with movement. Your chosen duration is saved.</string>
+    <string name="session_timer_update_hint">Applying starts a new countdown from now.</string>
+    <string name="session_timer_explanation">Pauses count too, including stealth mode. Stopping movement or leaving the main screen ends the countdown.</string>
+    <string name="session_timer_zero_error">Choose at least 1 minute.</string>
+    <string name="session_timer_enabled">Timer enabled</string>
+    <string name="session_timer_disabled">Timer off</string>
+    <string name="session_timer_locked">Timer: watch an ad to unlock</string>
+    <string name="session_timer_unlock">Continue</string>
+    <string name="session_timer_unlock_hint">To enable or change the timer, watch an ad to unlock it until the end of today.</string>
+    <string name="session_timer_reward_message">Watch a video ad to use the auto-stop timer until the end of today. You can change the duration or turn it on again without another ad today. A countdown already running will finish even after midnight.</string>
+    <string name="session_timer_reward_granted">Timer unlocked for today. Tap Start when you are ready.</string>
+    <string name="timer_diagnostics_title">Timer diagnostics</string>
+    <string name="timer_diagnostics_hint">Test version only. Copy this report and send it to the developer. Access settings will not change.</string>
+    <string name="timer_diagnostics_copy">Copy</string>
+</resources>

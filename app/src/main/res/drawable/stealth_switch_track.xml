@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XML geometry stays in the base APK; colors still come from the existing tint. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetTop="3dp"
+    android:insetBottom="3dp">
+    <shape android:shape="rectangle">
+        <size android:width="36dp" android:height="14dp" />
+        <corners android:radius="7dp" />
+        <solid android:color="@android:color/white" />
+    </shape>
+</inset>

@@ -6,13 +6,13 @@
     <string name="start_screen_description"><![CDATA[
     <font color="#FF3B30"><b>Red Light Mouse Only.</b></font> <font color="#000000">This app only works with mice that use a visible red optical sensor. Mice with infrared or laser sensors are not supported.<br/><br/>
     <b>Having issues?</b><br/>
-    - Keep you phone screen <b>perfectly clean</b><br/>
+    - Keep your phone screen <b>perfectly clean</b><br/>
     - In rare cases, a <b>phone screen protector</b> can stop your mouse from working properly</font>
     ]]>
     </string>
     <string name="start_screen_description_legacy"><b>Red Light Mouse Only.</b> This app only works with mice that use a visible red optical sensor. Mice with infrared or laser sensors are not supported.\n\n
         <b>Having issues?</b>\n
-        - Keep you phone screen <b>perfectly clean</b>\n
+        - Keep your phone screen <b>perfectly clean</b>\n
         - In rare cases, a phone <b>screen protector</b> can stop your mouse from working properly</string>
     <string name="app_release_notes"><b>How to use this app:</b>\n- Press <b>Play</b> button to start background moving\n- Press <b>Stop</b> button to stop it\n- The app will set on pause between activity periods\n- Check <b>Settings</b> to customize app\'s behaviour</string>
     <string name="main_screen_title_off">Mouse Mover | OFF</string>
@@ -45,7 +45,7 @@
     <string name="email_feedback_subject">Feedback for Mouse Mover App</string>
     <string name="email_chooser_title">Send email…</string>
     <string name="email_client_not_found">No email clients installed.</string>
-    <string name="share_app_text">Check out this cool app: %1$s</string>
+    <string name="share_app_text">Try Mouse Mover: %1$s</string>
 
     <string name="common_ok">OK</string>
     <string name="common_cancel">Cancel</string>

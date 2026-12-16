@@ -5,9 +5,12 @@ import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 
 class MouseMoverApplication : Application() {
+    internal lateinit var lifetimePurchases: LifetimePurchases
+
 
     override fun onCreate() {
         super.onCreate()
+        lifetimePurchases = createLifetimePurchases(this)
 
         // Этот код выполнится один раз при самом первом запуске приложения,
         // еще до того, как появится какой-либо экран.

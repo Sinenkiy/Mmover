@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fill each line before wrapping a literal address; never hyphenate it. -->
+    <style name="PurchaseAccountEmail" parent="PurchaseBody">
+        <item name="android:breakStrategy">simple</item>
+        <item name="android:hyphenationFrequency">none</item>
+    </style>
+</resources>

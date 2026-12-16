@@ -1,0 +1,33 @@
+<resources>
+    <string name="session_timer_label">Таймер</string>
+    <string name="session_timer_title">Таймер автоостановки</string>
+    <string name="session_timer_button">Настроить таймер автоостановки</string>
+    <string name="session_timer_hours">Часы</string>
+    <string name="session_timer_minutes">Минуты</string>
+    <string name="session_timer_preset_15">15 мин</string>
+    <string name="session_timer_preset_30">30 мин</string>
+    <string name="session_timer_preset_60">1 ч</string>
+    <string name="session_timer_preset_120">2 ч</string>
+    <string name="session_timer_apply">Применить</string>
+    <string name="session_timer_off">Выключить</string>
+    <string name="session_timer_ready">После запуска: %1$s</string>
+    <string name="session_timer_running">До остановки: %1$s</string>
+    <string name="session_timer_finished">Время вышло. Движение остановлено.</string>
+    <string name="session_timer_duration_label">Длительность</string>
+    <string name="session_timer_remaining_label">До остановки</string>
+    <string name="session_timer_completed_label">Таймер завершён</string>
+    <string name="session_timer_start_hint">Отсчёт начнётся вместе с движением. Выбранная длительность сохранится.</string>
+    <string name="session_timer_update_hint">После «Применить» новый отсчёт начнётся сразу.</string>
+    <string name="session_timer_explanation">Паузы тоже учитываются, в том числе в стелс-режиме. Если остановить движение или уйти с главного экрана, отсчёт завершится.</string>
+    <string name="session_timer_zero_error">Выберите хотя бы 1 минуту.</string>
+    <string name="session_timer_enabled">Таймер включён</string>
+    <string name="session_timer_disabled">Таймер выключен</string>
+    <string name="session_timer_locked">Таймер: нужен просмотр рекламы</string>
+    <string name="session_timer_unlock">Продолжить</string>
+    <string name="session_timer_unlock_hint">Для включения или изменения таймера посмотрите рекламу. Доступ откроется до конца дня.</string>
+    <string name="session_timer_reward_message">Посмотрите рекламное видео, чтобы пользоваться таймером автоостановки до конца текущего дня. Сегодня вы сможете менять время и включать таймер повторно без нового просмотра. Уже запущенный отсчёт завершится даже после полуночи.</string>
+    <string name="session_timer_reward_granted">Таймер доступен до конца дня. Нажмите «Запустить», когда будете готовы.</string>
+    <string name="timer_diagnostics_title">Диагностика таймера</string>
+    <string name="timer_diagnostics_hint">Только для тестовой версии. Скопируйте отчёт и отправьте разработчику. Настройки доступа не изменятся.</string>
+    <string name="timer_diagnostics_copy">Копировать</string>
+</resources>

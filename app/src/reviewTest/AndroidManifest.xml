@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application
+        android:icon="@mipmap/ic_review_test"
+        android:roundIcon="@mipmap/ic_review_test"
+        android:label="@string/review_test_app_name"
+        tools:replace="android:icon,android:roundIcon,android:label">
+        <!-- Only this build type launches the preview. Production entry points stay unchanged. -->
+        <activity android:name="com.divinegames.mmover.SplashScreenActivity"
+            android:exported="false" tools:replace="android:exported">
+            <intent-filter tools:node="removeAll" />
+        </activity>
+        <activity
+            android:name="com.divinegames.mmover.reviewtest.ReviewPreviewActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MMover.ReviewTest">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

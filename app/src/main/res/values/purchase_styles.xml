@@ -1,0 +1,45 @@
+<resources>
+    <style name="Theme.MMover.Purchase" parent="Theme.MMover.Settings">
+        <!-- Keep form controls and confirmation dialogs readable in both app palettes. -->
+        <item name="colorPrimary">@color/settings_accent</item>
+        <item name="colorPrimaryVariant">@color/settings_accent</item>
+        <item name="colorOnPrimary">@color/settings_surface</item>
+        <item name="colorSecondary">@color/settings_accent</item>
+        <item name="colorSecondaryVariant">@color/settings_accent</item>
+        <item name="colorOnSecondary">@color/settings_surface</item>
+        <item name="android:colorAccent">@color/settings_accent</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/settings_surface</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowMinWidthMajor">100%</item>
+        <item name="android:windowMinWidthMinor">100%</item>
+    </style>
+    <style name="PurchaseBenefit" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:drawablePadding">14dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/glass_text</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="PurchaseAccountEmail" parent="PurchaseBody" />
+    <style name="PurchaseBody" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/glass_secondary_text</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+    <color name="purchase_hero_top">#E0F3FF</color>
+    <color name="purchase_hero_bottom">#F6FBFF</color>
+    <color name="purchase_icon_disk">#C3E7FF</color>
+    <color name="purchase_icon_body">#FFFFFF</color>
+    <color name="purchase_icon_line">#176B9F</color>
+    <color name="purchase_price_surface">#EDF7FF</color>
+    <color name="purchase_price_border">#9ACFEE</color>
+</resources>

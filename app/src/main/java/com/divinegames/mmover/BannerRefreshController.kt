@@ -30,7 +30,10 @@ internal class BannerRefreshController(
     private var active = false
     private var closed = false
     private var inFlight = false
-    private var requested = false
+    // The SDK handles refreshes once the sticky banner has content. A failed
+    // first request can otherwise leave an empty slot for the entire screen.
+    private var initialAttempts = 0
+    private var hasContent = false
     private var generation = 0
     private var cancelPending: (() -> Unit)? = null
 
@@ -52,6 +55,7 @@ internal class BannerRefreshController(
 
     fun loaded() {
         if (closed) return
+        hasContent = true
         inFlight = false
         timing.retryDelayMs = BannerTimingState.MIN_INTERVAL_MS
         deferFromNow(BannerTimingState.MIN_INTERVAL_MS)
@@ -60,6 +64,7 @@ internal class BannerRefreshController(
 
     fun impression() {
         if (closed) return
+        hasContent = true
         deferFromNow(BannerTimingState.MIN_INTERVAL_MS)
         schedule()
     }
@@ -80,7 +85,8 @@ internal class BannerRefreshController(
 
     private fun schedule() {
         cancel()
-        if (!active || closed || inFlight || (sdkOwnsRefresh && requested)) return
+        if (!active || closed || inFlight) return
+        if (sdkOwnsRefresh && (hasContent || initialAttempts >= MAX_INITIAL_ATTEMPTS)) return
         val token = generation
         cancelPending = scheduler.schedule((timing.nextAllowedMs - scheduler.nowMs).coerceAtLeast(0)) task@{
             if (closed || !active || token != generation) return@task
@@ -88,7 +94,7 @@ internal class BannerRefreshController(
             if (scheduler.nowMs < timing.nextAllowedMs) {
                 schedule() // Another screen/callback may have extended the shared deadline.
             } else if (canLoad()) {
-                requested = true
+                if (sdkOwnsRefresh) initialAttempts++
                 inFlight = true
                 deferFromNow(BannerTimingState.MIN_INTERVAL_MS)
                 load()
@@ -100,5 +106,9 @@ internal class BannerRefreshController(
         generation++
         cancelPending?.invoke()
         cancelPending = null
+    }
+
+    private companion object {
+        const val MAX_INITIAL_ATTEMPTS = 3 // Initial request and up to two delayed retries.
     }
 }

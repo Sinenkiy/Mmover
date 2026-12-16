@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_how_to_use">Mode d’emploi</string>
+    <string name="guide_next">Suivant</string>
+    <string name="guide_finish">Ouvrir l’appli</string>
+    <string name="guide_progress">%1$d / %2$d</string>
+    <string name="guide_progress_description">Étape %1$d sur %2$d</string>
+    <string name="guide_compatibility_title">Utilisez la bonne souris</string>
+    <string name="guide_work_apps">Mouse Mover aide à garder votre ordinateur actif lorsque vous utilisez Teams, Zoom, Slack et d’autres applications.</string>
+    <string name="guide_placement_title">Posez la souris sur l’écran</string>
+    <string name="guide_controls_title">Vous gardez le contrôle</string>
+    <string name="guide_compatibility_heading">Une souris à capteur rouge est nécessaire (lumière rouge visible)</string>
+    <string name="guide_mouse_connected">La souris reste connectée à l’ordinateur.</string>
+    <string name="guide_controls_intro">Choisissez votre rythme et démarrez quand vous voulez.</string>
+    <string name="guide_start_heading">Lancez le mouvement</string>
+    <string name="guide_pause_heading">Pauses automatiques</string>
+    <string name="guide_stop_heading">Arrêtez à tout moment</string>
+    <string name="guide_sensor_image_description">Une souris avec un capteur rouge visible convient ; les modèles infrarouges et laser peuvent ne pas fonctionner.</string>
+    <string name="guide_placement_image_description">Téléphone écran vers le haut, capteur de souris vers le bas sur le motif animé, loin des boutons et publicités.</string>
+    <string name="guide_principle">Mouse Mover anime un motif sur l’écran pour qu’une souris optique compatible détecte un mouvement.</string>
+    <string name="guide_compatibility">La compatibilité dépend de la souris et de l’écran. Les capteurs infrarouges et laser (lumière invisible) peuvent ne pas fonctionner.</string>
+    <string name="guide_placement">Posez le téléphone à plat, écran vers le haut. Placez le capteur au centre du motif animé, loin des boutons et pubs. Gardez l’écran et le capteur propres.</string>
+    <string name="guide_start_stop">Appuyez sur Démarrer. Choisissez le motif, la luminosité et la vitesse dans les paramètres.</string>
+    <string name="guide_phases">Pendant les pauses, l’écran s’assombrit et indique le temps avant le prochain mouvement.</string>
+    <string name="guide_keep_open">Appuyez sur Arrêter pour terminer à tout moment. Quitter ou réduire l’appli arrête aussi le mouvement.</string>
+    <string name="guide_troubleshooting_title">Si le curseur ne bouge pas</string>
+    <string name="guide_troubleshooting">• Vérifiez la compatibilité du capteur optique.\n• Placez le capteur sur le motif.\n• Nettoyez l’écran du téléphone.\n• Augmentez la luminosité.\n• Essayez un autre motif dans les paramètres.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cycle_settings_title">Цикл движения</string>
+    <string name="cycle_settings_hint">Изменения применятся при следующем нажатии «Старт». В стелс-режиме паузы остаются случайными.</string>
+    <string name="cycle_settings_apply">Сохранить</string>
+    <string name="cycle_settings_open">Настроить длительность движения и паузы</string>
+    <string name="cycle_duration_decrease">Уменьшить: %1$s</string>
+    <string name="cycle_duration_increase">Увеличить: %1$s</string>
+    <string name="cycle_preset_no_pause">Без паузы</string>
+    <string name="cycle_preset_pause_5_seconds">5 сек</string>
+    <string name="cycle_preset_pause_3_minutes">3 мин</string>
+    <string name="cycle_preset_pause_15_minutes">15 мин</string>
+</resources>

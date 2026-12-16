@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_how_to_use">Anleitung</string>
+    <string name="guide_next">Weiter</string>
+    <string name="guide_finish">Zur App</string>
+    <string name="guide_progress">%1$d / %2$d</string>
+    <string name="guide_progress_description">Schritt %1$d von %2$d</string>
+    <string name="guide_compatibility_title">Verwenden Sie die richtige Maus</string>
+    <string name="guide_work_apps">Mouse Mover hilft, Ihren Computer bei der Nutzung von Teams, Zoom, Slack und anderen Apps aktiv zu halten.</string>
+    <string name="guide_placement_title">Legen Sie die Maus auf das Display</string>
+    <string name="guide_controls_title">Sie haben die Kontrolle</string>
+    <string name="guide_compatibility_heading">Eine Maus mit rotem Sensor ist erforderlich (sichtbares rotes Licht)</string>
+    <string name="guide_mouse_connected">Ihre Maus bleibt mit dem Computer verbunden.</string>
+    <string name="guide_controls_intro">Wählen Sie Ihren Rhythmus und starten Sie, wenn Sie bereit sind.</string>
+    <string name="guide_start_heading">Bewegung starten</string>
+    <string name="guide_pause_heading">Automatische Pausen</string>
+    <string name="guide_stop_heading">Jederzeit stoppen</string>
+    <string name="guide_sensor_image_description">Eine Maus mit sichtbarem rotem Sensor ist geeignet; Infrarot- und Lasermodelle funktionieren möglicherweise nicht.</string>
+    <string name="guide_placement_image_description">Telefon mit Display nach oben, Maussensor nach unten über dem bewegten Muster, abseits von Tasten und Werbung.</string>
+    <string name="guide_principle">Mouse Mover bewegt ein Muster auf dem Display, damit eine kompatible optische Maus Bewegung erkennt.</string>
+    <string name="guide_compatibility">Die Kompatibilität hängt von Maus und Display ab. Infrarot- und Lasersensoren (unsichtbares Licht) funktionieren möglicherweise nicht.</string>
+    <string name="guide_placement">Legen Sie das Telefon flach hin, Display nach oben. Setzen Sie den Sensor mittig auf das bewegte Muster, abseits von Tasten und Werbung. Halten Sie Display und Sensor sauber.</string>
+    <string name="guide_start_stop">Tippen Sie auf Starten. Muster, Helligkeit und Tempo wählen Sie in den Einstellungen.</string>
+    <string name="guide_phases">In den Pausen wird das Display dunkel und zeigt die Zeit bis zur nächsten Bewegung.</string>
+    <string name="guide_keep_open">Tippen Sie auf Stoppen, um jederzeit zu beenden. Auch beim Verlassen oder Minimieren der App stoppt die Bewegung.</string>
+    <string name="guide_troubleshooting_title">Wenn sich der Cursor nicht bewegt</string>
+    <string name="guide_troubleshooting">• Prüfen Sie, ob der optische Sensor kompatibel ist.\n• Platzieren Sie den Sensor über dem Muster.\n• Reinigen Sie das Display.\n• Erhöhen Sie die Displayhelligkeit.\n• Probieren Sie in den Einstellungen ein anderes Muster.</string>
+</resources>

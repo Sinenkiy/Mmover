@@ -1,0 +1,5 @@
+<resources>
+    <!-- Android 5 has white status bar icons only. -->
+    <color name="settings_status_bar">#174E6B</color>
+    <bool name="rustore_sdk_enabled">false</bool>
+</resources>

@@ -40,7 +40,7 @@ class YandexAdsSmokeTest {
         }
     }
 
-    @Test fun demoAdsLoadAndBannersSurviveOnboarding() {
+    @Test fun demoAdsLoadAndBannersSurviveHelp() {
         assumeTrue(BuildConfig.DEBUG && InstrumentationRegistry.getArguments().getString("liveYandex") == "true")
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             var state: MainAdsController.Diagnostics? = null
@@ -56,8 +56,7 @@ class YandexAdsSmokeTest {
                 original = it.adsController
                 it.findViewById<View>(R.id.backButton).performClick()
             }
-            androidx.test.espresso.Espresso.onView(androidx.test.espresso.matcher.ViewMatchers.withId(R.id.startButton))
-                .perform(androidx.test.espresso.action.ViewActions.click())
+            androidx.test.espresso.Espresso.pressBack()
             scenario.onFrameActivity {
                 assertSame(original, it.adsController)
                 assertTrue(it.adsController.diagnostics.topLoaded)

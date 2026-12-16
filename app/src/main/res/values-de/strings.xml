@@ -6,27 +6,27 @@
 
     <string name="start_screen_description"><![CDATA[
     <font color="#FF3B30"><b>Nur rote Lichtmaus.</b></font> <font color="#000000">Diese App funktioniert nur mit Mäusen, die einen sichtbaren roten optischen Sensor verwenden. Mäuse mit Infrarot- oder Lasersensoren werden nicht unterstützt.<br/><br/>
-    <b>Hast du Probleme?</b><br/>
-    - Halte dein Telefonbildschirm <b>absolut sauber</b><br/>
+    <b>Haben Sie Probleme?</b><br/>
+    - Halten Sie Ihren Telefonbildschirm <b>absolut sauber</b><br/>
     - In seltenen Fällen kann eine <b>Displayschutzfolie</b> die Mausbewegung beeinträchtigen</font>
     ]]>
     </string>
 
     <string name="start_screen_description_legacy"><b>Nur rote Lichtmaus.</b> Diese App funktioniert nur mit Mäusen, die einen sichtbaren roten optischen Sensor verwenden. Mäuse mit Infrarot- oder Lasersensoren werden nicht unterstützt.\n\n
-        <b>Hast du Probleme?</b>\n
-        - Halte dein Bildschirm <b>absolut sauber</b>\n
+        <b>Haben Sie Probleme?</b>\n
+        - Halten Sie Ihren Bildschirm <b>absolut sauber</b>\n
         - In seltenen Fällen kann eine <b>Displayschutzfolie</b> die Mausbewegung beeinträchtigen</string>
 
-    <string name="app_release_notes"><b>So verwendest du die App:</b>\n- Drücke <b>Play</b>, um die Hintergrundbewegung zu starten\n- Drücke <b>Stop</b>, um sie zu beenden\n- Die App macht automatisch Pausen zwischen Aktivitätsphasen\n- In den <b>Einstellungen</b> kannst du das Verhalten anpassen</string>
+    <string name="app_release_notes"><b>So verwenden Sie die App:</b>\n- Drücken Sie <b>Play</b>, um die Hintergrundbewegung zu starten\n- Drücken Sie <b>Stop</b>, um sie zu beenden\n- Die App macht automatisch Pausen zwischen Aktivitätsphasen\n- In den <b>Einstellungen</b> können Sie das Verhalten anpassen</string>
 
     <string name="main_screen_title_off">Mouse Mover | AUS</string>
     <string name="main_screen_title_on">Mouse Mover | EIN</string>
     <string name="main_screen_title_waiting">Mouse Mover | </string>
 
     <string name="stealth_mode_switch">Stealth-Modus</string>
-    <string name="stealth_mode_info">Deaktiviere Stealth-Modus, um Timer einzustellen</string>
+    <string name="stealth_mode_info">Deaktivieren Sie den Stealth-Modus, um Timer einzustellen</string>
     <string name="stealth_dialog_title">Stealth-Modus</string>
-    <string name="stealth_dialog_message">Dieser Modus randomisiert die Mausbewegungsintervalle, sodass Aktivitätserkennungssysteme den Mouse Mover praktisch nicht erkennen können.\n\nSchau dir eine Videoanzeige an, um diesen Modus den ganzen Tag zu aktivieren.</string>
+    <string name="stealth_dialog_message">Dieser Modus randomisiert die Mausbewegungsintervalle, sodass Aktivitätserkennungssysteme den Mouse Mover praktisch nicht erkennen können.\n\nSehen Sie sich eine Videoanzeige an, um diesen Modus den ganzen Tag zu aktivieren.</string>
 
     <string name="stealth">Stealth</string>
     <string name="regular">Normal</string>
@@ -49,7 +49,7 @@
     <string name="menu_privacy_policy">Datenschutzrichtlinie</string>
 
     <string name="privacy_not_applicable_title">Datenschutzeinstellungen</string>
-    <string name="privacy_not_applicable_message">Für deine Region sind keine besonderen Datenschutzeinstellungen erforderlich. Du kannst die App wie gewohnt verwenden.</string>
+    <string name="privacy_not_applicable_message">Für Ihre Region sind keine besonderen Datenschutzeinstellungen erforderlich. Sie können die App wie gewohnt verwenden.</string>
 
     <string name="menu_settings">Einstellungen</string>
 
@@ -57,7 +57,7 @@
     <string name="email_chooser_title">E-Mail senden…</string>
     <string name="email_client_not_found">Keine E-Mail-Apps installiert.</string>
 
-    <string name="share_app_text">Probiere diese coole App aus: %1$s</string>
+    <string name="share_app_text">Probieren Sie diese coole App aus: %1$s</string>
 
     <string name="common_ok">OK</string>
     <string name="common_cancel">Abbrechen</string>
@@ -70,18 +70,18 @@
 
     <string name="faq_text"><![CDATA[
     <b>Warum funktioniert meine Maus mit rotem Licht nicht?</b><br>
-    Die App funktioniert in der Regel gut mit roten Lichtmäusen, aber der Cursor bewegt sich nur wenige Millimeter. Wenn sie nicht reagiert, könnte deine Bildschirmhelligkeit nicht ausreichen. Versuche Folgendes:<br>
-    1. Stelle im App-Menü die Helligkeit auf Maximum.<br>
-    2. Reinige den Bildschirm gründlich.<br>
-    3. Aktiviere die Vibrationsfunktion.<br><br>
+    Die App funktioniert in der Regel gut mit roten Lichtmäusen, aber der Cursor bewegt sich nur wenige Millimeter. Wenn sie nicht reagiert, könnte Ihre Bildschirmhelligkeit nicht ausreichen. Versuchen Sie Folgendes:<br>
+    1. Stellen Sie im App-Menü die Helligkeit auf Maximum.<br>
+    2. Reinigen Sie den Bildschirm gründlich.<br>
+    3. Aktivieren Sie die Vibrationsfunktion.<br><br>
 
     <b>Warum funktioniert meine Maus mit unsichtbarem Licht nicht?</b><br>
-    Unsichtbare Sensoren funktionieren oft nicht zuverlässig. Prüfe:<br>
+    Unsichtbare Sensoren funktionieren oft nicht zuverlässig. Prüfen Sie:<br>
     - Vibrationsmodus einschalten.<br>
     - Handyhülle entfernen.<br>
     - Gerät auf eine harte Oberfläche legen.<br>
     - Verschiedene Positionen ausprobieren.<br>
-    Falls es weiterhin nicht funktioniert, verwende eine Maus mit rotem Licht (kosten meist sehr wenig).<br><br>
+    Falls es weiterhin nicht funktioniert, verwenden Sie eine Maus mit rotem Licht (kosten meist sehr wenig).<br><br>
 
     <b>Wie funktionieren die erweiterten Einstellungen?</b><br>
     - „Vibration”: Ein/Aus.<br>
@@ -91,13 +91,13 @@
     - „Stealth/Random Mode”: Zufällige Pausen zur besseren Erkennungssicherheit.<br><br>
 
     <b>Darf ich Mouse Mover beruflich verwenden?</b><br>
-    Verwende die App nicht, wenn dein Arbeitgeber dies verbietet.<br><br>
+    Verwenden Sie die App nicht, wenn Ihr Arbeitgeber dies verbietet.<br><br>
 
-    <b>Kann ich euch kontaktieren?</b><br>
-    Ja, über das Hauptmenü kannst du eine E-Mail senden.
+    <b>Kann ich Sie kontaktieren?</b><br>
+    Ja, über das Hauptmenü können Sie eine E-Mail senden.
     ]]></string>
 
-    <string name="privacy_policy_text">Wir respektieren deine Privatsphäre. Diese App sammelt, speichert oder überträgt keinerlei persönliche Daten. Alle Funktionen werden ausschließlich lokal auf deinem Gerät ausgeführt.</string>
+    <string name="privacy_policy_text">Wir respektieren Ihre Privatsphäre. Diese App sammelt, speichert oder überträgt keinerlei persönliche Daten. Alle Funktionen werden ausschließlich lokal auf Ihrem Gerät ausgeführt.</string>
 
     <string name="settings_title">Einstellungen</string>
     <string name="category_timers">Timer</string>

@@ -103,6 +103,11 @@ class SettingsLayoutTest {
                             val p = fragment(it).findPreference<SeekBarPreference>(key)!!
                             assertEquals("Dragging must reach the minimum", p.min, p.value)
                             assertFalse(p.showSeekBarValue)
+                            val row = fragment(it).listView.findViewHolderForAdapterPosition(rowPosition)!!.itemView
+                            assertFalse(row.findViewById<View>(R.id.cycleDurationDecrease).isEnabled)
+                            assertTrue(row.findViewById<View>(R.id.cycleDurationIncrease).isEnabled)
+                            assertEquals(p.summary.toString(),
+                                row.findViewById<android.widget.TextView>(android.R.id.summary).text.toString())
                         }
                     }
                 }

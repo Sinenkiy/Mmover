@@ -1,0 +1,13 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical">
+    <TextView android:id="@android:id/summary" style="@style/SettingsRowSummary"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:layout_marginEnd="8dp" android:accessibilityLiveRegion="polite" />
+    <com.divinegames.mmover.RepeatingStepButton android:id="@+id/cycleDurationDecrease"
+        style="@style/Widget.MouseMover.CycleStep" app:icon="@drawable/ic_cycle_decrease" />
+    <com.divinegames.mmover.RepeatingStepButton android:id="@+id/cycleDurationIncrease"
+        style="@style/Widget.MouseMover.CycleStep"
+        app:icon="@drawable/ic_cycle_increase" />
+</LinearLayout>

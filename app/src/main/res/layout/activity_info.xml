@@ -18,6 +18,8 @@
                 android:text="@string/help_faq_intro" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingBottom="16dp" />
             <LinearLayout android:id="@+id/faqList" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:orientation="vertical" />
+            <LinearLayout android:id="@+id/repeatGuide" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone" />
             <ImageView android:id="@+id/infoImageView" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:maxHeight="180dp" android:adjustViewBounds="true"
                 android:visibility="gone" android:contentDescription="@null" />

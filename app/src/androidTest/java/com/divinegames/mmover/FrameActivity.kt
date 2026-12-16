@@ -13,3 +13,12 @@ import androidx.test.platform.app.InstrumentationRegistry
 internal fun <A : Activity> ActivityScenario<A>.onFrameActivity(action: (A) -> Unit) {
     InstrumentationRegistry.getInstrumentation().runOnMainSync { onActivity { action(it) } }
 }
+
+internal fun applyPortingTestTheme() {
+    val night = InstrumentationRegistry.getArguments().getString("portNight", "no") == "yes"
+    InstrumentationRegistry.getInstrumentation().runOnMainSync {
+        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
+            if (night) androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
+            else androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO)
+    }
+}

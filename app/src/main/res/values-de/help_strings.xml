@@ -15,23 +15,23 @@
         <item>Wie erreiche ich den Entwickler?</item>
     </string-array>
     <string-array name="faq_answers">
-        <item><![CDATA[Die App funktioniert in der Regel gut mit roten Lichtmäusen, aber der Cursor bewegt sich nur wenige Millimeter. Wenn sie nicht reagiert, könnte deine Bildschirmhelligkeit nicht ausreichen. Versuche Folgendes:<br>
-    1. Stelle im App-Menü die Helligkeit auf Maximum.<br>
-    2. Reinige den Bildschirm gründlich.<br>
-    3. Aktiviere die Vibrationsfunktion.]]></item>
-        <item><![CDATA[Unsichtbare Sensoren funktionieren oft nicht zuverlässig. Prüfe:<br>
+        <item><![CDATA[Die App funktioniert in der Regel gut mit roten Lichtmäusen, aber der Cursor bewegt sich nur wenige Millimeter. Wenn sie nicht reagiert, könnte Ihre Bildschirmhelligkeit nicht ausreichen. Versuchen Sie Folgendes:<br>
+    1. Stellen Sie im App-Menü die Helligkeit auf Maximum.<br>
+    2. Reinigen Sie den Bildschirm gründlich.<br>
+    3. Aktivieren Sie die Vibrationsfunktion.]]></item>
+        <item><![CDATA[Unsichtbare Sensoren funktionieren oft nicht zuverlässig. Prüfen Sie:<br>
     - Vibrationsmodus einschalten.<br>
     - Handyhülle entfernen.<br>
     - Gerät auf eine harte Oberfläche legen.<br>
     - Verschiedene Positionen ausprobieren.<br>
-    Falls es weiterhin nicht funktioniert, verwende eine Maus mit rotem Licht (kosten meist sehr wenig).]]></item>
+    Falls es weiterhin nicht funktioniert, verwenden Sie eine Maus mit rotem Licht (kosten meist sehr wenig).]]></item>
         <item><![CDATA[- „Vibration”: Ein/Aus.<br>
     - „Helligkeit”: Maximalhelligkeit beim Aktivieren.<br>
     - „Animation”: Blocks/Stripes auswählen.<br>
     - „Pausezeit”: Zeit zwischen zwei Bewegungen.<br>
     - „Stealth/Random Mode”: Zufällige Pausen zur besseren Erkennungssicherheit.]]></item>
-        <item><![CDATA[Verwende die App nicht, wenn dein Arbeitgeber dies verbietet.]]></item>
-        <item><![CDATA[Ja, über das Hauptmenü kannst du eine E-Mail senden.]]></item>
+        <item><![CDATA[Verwenden Sie die App nicht, wenn Ihr Arbeitgeber dies verbietet.]]></item>
+        <item><![CDATA[Ja, über das Hauptmenü können Sie eine E-Mail senden.]]></item>
     </string-array>
     <string name="help_version">Version %1$s</string>
     <string name="help_scroll_more">Weiter unten</string>

@@ -8,7 +8,9 @@ android {
 
     defaultConfig {
         applicationId = "com.divinegames.mmover"
-        minSdk = 24
+        minSdk = 21
+        buildConfigField("String", "PURCHASE_ENVIRONMENT", "\"production\"")
+        buildConfigField("String", "PURCHASE_BASE_URL", "\"https://d5d4ejbkj6e875c09721.nm0huug4.apigw.yandexcloud.net\"")
         targetSdk = 37
         versionCode = 300
         versionName = "3.00"
@@ -16,6 +18,17 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "PURCHASE_ENVIRONMENT", "\"test\"")
+            buildConfigField("String", "PURCHASE_BASE_URL", "\"https://d5dhotmgfie38k7tghpd.i99u1wfk.apigw.yandexcloud.net\"")
+        }
+        create("purchaseTest") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".purchasetest"
+            versionNameSuffix = "-purchase-test"
+            resValue("string", "purchase_test_app_name", "Mouse Mover Test")
+            matchingFallbacks += listOf("debug")
+        }
         create("reviewTest") {
             initWith(getByName("debug"))
             applicationIdSuffix = ".reviewtest"
@@ -95,9 +108,13 @@ dependencies {
     // Yandex SDK
     implementation(libs.yandex.ads)
     implementation(libs.rustore.review)
+    // Manifest component guards also need these runtime dependencies on lint's compile classpath.
+    implementation(libs.rustore.activitylauncher)
+    implementation(libs.rustore.metrics)
 
     // Тестовые библиотеки
     testImplementation(libs.junit)
+    testImplementation(libs.json)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 }

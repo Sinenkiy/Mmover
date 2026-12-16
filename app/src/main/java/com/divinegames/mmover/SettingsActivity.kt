@@ -3,13 +3,18 @@ package com.divinegames.mmover
 import android.os.Bundle
 import android.content.res.Configuration
 import android.view.View
+import androidx.core.app.ActivityCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 
 class SettingsActivity : BaseActivity() {
+    private var screenLanguage = ""
+    private var languageRecreationPending = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        screenLanguage = appLocale.language
         // Preferences are persisted immediately. Return to the caller on every normal exit,
         // including after recreation for a language change.
         setResult(RESULT_OK)
@@ -27,6 +32,15 @@ class SettingsActivity : BaseActivity() {
             supportFragmentManager.beginTransaction()
                 .replace(android.R.id.content, SettingsFragment())
                 .commit()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (screenLanguage != LocaleHelper.getEffectiveLanguage(this) && !languageRecreationPending) {
+            languageRecreationPending = true
+            // Direct recreation from onResume breaks returning on Android 5.
+            ActivityCompat.recreate(this)
         }
     }
 
