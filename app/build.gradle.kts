@@ -12,8 +12,8 @@ android {
         buildConfigField("String", "PURCHASE_ENVIRONMENT", "\"production\"")
         buildConfigField("String", "PURCHASE_BASE_URL", "\"https://d5d4ejbkj6e875c09721.nm0huug4.apigw.yandexcloud.net\"")
         targetSdk = 37
-        versionCode = 300
-        versionName = "3.00"
+        versionCode = 301
+        versionName = "3.01"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
