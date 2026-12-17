@@ -71,6 +71,8 @@
     <string name="purchase_remove_device_message">L’accès sans publicité sur « %1$s » sera désactivé lors de la prochaine vérification. Cela n’annule ni ne rembourse votre achat.</string>
     <string name="purchase_empty_devices">Aucun appareil activé. Après un achat confirmé, cet appareil sera activé automatiquement.</string>
     <string name="purchase_legal">Conditions d’achat et confidentialité</string>
+    <string name="legal_title">Conditions et confidentialité</string>
+    <string name="legal_caption">Disponibles hors ligne en russe</string>
     <string name="purchase_terms">Conditions d’achat et offre publique</string>
     <string name="purchase_privacy">Politique de confidentialité</string>
     <string name="purchase_link_error">Impossible d’ouvrir le lien. Activez ou installez un navigateur.</string>

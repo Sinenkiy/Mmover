@@ -71,6 +71,8 @@
     <string name="purchase_remove_device_message">Der werbefreie Zugang auf „%1$s“ endet bei der nächsten Kaufprüfung. Ihr Kauf bleibt bestehen und wird nicht erstattet.</string>
     <string name="purchase_empty_devices">Noch keine Geräte aktiviert. Nach einem bestätigten Kauf wird dieses Gerät automatisch aktiviert.</string>
     <string name="purchase_legal">Kaufbedingungen und Datenschutz</string>
+    <string name="legal_title">Bedingungen und Datenschutz</string>
+    <string name="legal_caption">Offline auf Russisch verfügbar</string>
     <string name="purchase_terms">Kaufbedingungen und öffentliches Angebot</string>
     <string name="purchase_privacy">Datenschutzerklärung</string>
     <string name="purchase_link_error">Der Link konnte nicht geöffnet werden. Aktivieren Sie oder installieren Sie einen Browser.</string>

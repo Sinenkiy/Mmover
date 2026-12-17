@@ -274,6 +274,59 @@ class LifetimePurchaseUiTest {
         }
     }
 
+    @Test fun legalButtonsOpenLocalDocumentsAndReturnToOfferWithoutAnAccount() = withMain("en") { scenario ->
+        fun chooser(activity: MainActivity) =
+            offer(activity).childFragmentManager.findFragmentByTag(PurchaseLegalDialog.TAG) as? PurchaseLegalDialog
+        fun reader(activity: MainActivity) =
+            chooser(activity)?.childFragmentManager?.findFragmentByTag(LegalReaderDialog.TAG) as? LegalReaderDialog
+
+        openOffer(scenario)
+        scenario.onFrameActivity { offer(it).requireDialog().findViewById<View>(R.id.offerLegal).performClick() }
+        await(scenario) { chooser(it)?.isResumed == true }
+        scenario.onFrameActivity {
+            val dialog = requireNotNull(chooser(it)).requireDialog()
+            assertEquals("Terms and privacy", dialog.findViewById<TextView>(R.id.legalTitle).text.toString())
+        }
+        for ((button, heading) in listOf(
+            R.id.legalTerms to "Условия покупки и публичная оферта",
+            R.id.legalPrivacy to "Политика конфиденциальности"
+        )) {
+            scenario.onFrameActivity {
+                requireNotNull(chooser(it)).requireDialog().findViewById<View>(button).performClick()
+            }
+            await(scenario) { activity ->
+                val body = reader(activity)?.dialog?.findViewById<LinearLayout>(R.id.readerBody)
+                body != null && body.childCount > 1 && body.height > 0 && !body.isLayoutRequested
+            }
+            scenario.onFrameActivity {
+                val dialog = requireNotNull(reader(it)).requireDialog()
+                val body = dialog.findViewById<LinearLayout>(R.id.readerBody)
+                assertEquals(heading, (body.getChildAt(1) as TextView).text.toString())
+                val scroll = dialog.findViewById<NestedScrollView>(R.id.readerScroll)
+                val contents = (0 until body.childCount).map { i -> body.getChildAt(i) as TextView }
+                    .first { row -> row.text.toString() == "На этой странице" }
+                val firstLink = body.getChildAt(body.indexOfChild(contents) + 1)
+                scroll.scrollTo(0, contents.top)
+                val before = scroll.scrollY
+                assertTrue(firstLink.performClick())
+                assertTrue(scroll.scrollY > before)
+                dialog.findViewById<View>(R.id.readerBack).performClick()
+                assertEquals(before, scroll.scrollY)
+                dialog.findViewById<View>(R.id.readerBack).performClick()
+            }
+            await(scenario) { reader(it) == null && chooser(it)?.isResumed == true }
+        }
+        scenario.onFrameActivity {
+            requireNotNull(chooser(it)).requireDialog().findViewById<View>(R.id.legalClose).performClick()
+        }
+        awaitOffer(scenario)
+        scenario.onFrameActivity {
+            assertNull(chooser(it))
+            assertEquals(0, backend.requestCalls)
+            assertEquals(0, backend.orderCalls)
+        }
+    }
+
     @Test fun offerOpensSeparateAccountWithoutSendingEmailOrOrderingAndShortCodeNeverReachesBackend() = withMain("ru") { scenario ->
         openOffer(scenario)
         scenario.onFrameActivity { activity ->

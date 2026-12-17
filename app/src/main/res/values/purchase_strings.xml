@@ -70,7 +70,9 @@
     <string name="purchase_remove_device_title">Disconnect this device?</string>
     <string name="purchase_remove_device_message">Ad-free access on “%1$s” will stop when it next checks your purchase. This does not refund or cancel your purchase.</string>
     <string name="purchase_empty_devices">No devices activated yet. After a confirmed purchase, this device is activated automatically.</string>
-    <string name="purchase_legal">Purchase terms and privacy</string>
+    <string name="purchase_legal">@string/legal_title</string>
+    <string name="legal_title">Terms and privacy</string>
+    <string name="legal_caption">Available offline in Russian</string>
     <string name="purchase_terms">Purchase terms and public offer</string>
     <string name="purchase_privacy">Privacy policy</string>
     <string name="purchase_link_error">Could not open the link. Install or enable a browser.</string>

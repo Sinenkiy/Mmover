@@ -71,6 +71,8 @@
     <string name="purchase_remove_device_message">Доступ без рекламы на «%1$s» отключится при следующей проверке покупки. Покупка останется в аккаунте, возврат средств не оформляется.</string>
     <string name="purchase_empty_devices">Пока нет активированных устройств. После подтверждённой покупки это устройство подключится автоматически.</string>
     <string name="purchase_legal">Условия покупки и конфиденциальность</string>
+    <string name="legal_title">Условия и конфиденциальность</string>
+    <string name="legal_caption">Документы доступны без интернета</string>
     <string name="purchase_terms">Условия покупки и публичная оферта</string>
     <string name="purchase_privacy">Политика конфиденциальности</string>
     <string name="purchase_link_error">Не удалось открыть ссылку. Установите или включите браузер.</string>

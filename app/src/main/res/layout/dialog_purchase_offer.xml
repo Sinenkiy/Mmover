@@ -190,8 +190,14 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:minHeight="48dp"
+                    android:letterSpacing="0"
                     android:text="@string/purchase_legal"
-                    android:textAllCaps="false" />
+                    android:textAllCaps="false"
+                    android:textSize="15sp"
+                    app:icon="@drawable/ic_legal_terms"
+                    app:iconGravity="textStart"
+                    app:iconSize="20dp"
+                    app:iconTint="@color/settings_accent" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
     </LinearLayout>
