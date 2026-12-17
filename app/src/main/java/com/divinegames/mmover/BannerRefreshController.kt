@@ -28,6 +28,7 @@ internal class BannerRefreshController(
     private val load: () -> Unit
 ) {
     private var active = false
+    private var pausedAtMs: Long? = null
     private var closed = false
     private var inFlight = false
     // The SDK handles refreshes once the sticky banner has content. A failed
@@ -38,12 +39,20 @@ internal class BannerRefreshController(
     private var cancelPending: (() -> Unit)? = null
 
     fun resume() {
-        if (closed) return
+        if (closed || (active && cancelPending != null)) return
+        val pausedAt = pausedAtMs
+        pausedAtMs = null
         active = true
-        schedule()
+        // One final chance for an empty sticky slot, only on a real return after
+        // both the minimum time away and the shared failure backoff have elapsed.
+        val now = scheduler.nowMs
+        val allowFinalRetry = pausedAt != null &&
+            now - pausedAt >= BannerTimingState.MIN_INTERVAL_MS && now >= timing.nextAllowedMs
+        schedule(allowFinalRetry)
     }
 
     fun pause() {
+        if (active) pausedAtMs = scheduler.nowMs
         active = false
         cancel()
     }
@@ -83,10 +92,11 @@ internal class BannerRefreshController(
         timing.save()
     }
 
-    private fun schedule() {
+    private fun schedule(allowFinalRetry: Boolean = false) {
         cancel()
         if (!active || closed || inFlight) return
-        if (sdkOwnsRefresh && (hasContent || initialAttempts >= MAX_INITIAL_ATTEMPTS)) return
+        val limit = if (allowFinalRetry) MAX_INITIAL_ATTEMPTS + 1 else MAX_INITIAL_ATTEMPTS
+        if (sdkOwnsRefresh && (hasContent || initialAttempts >= limit)) return
         val token = generation
         cancelPending = scheduler.schedule((timing.nextAllowedMs - scheduler.nowMs).coerceAtLeast(0)) task@{
             if (closed || !active || token != generation) return@task

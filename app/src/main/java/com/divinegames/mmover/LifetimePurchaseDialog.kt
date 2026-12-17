@@ -144,6 +144,7 @@ class LifetimePurchaseDialog : DialogFragment() {
             }
         }
         ui.purchaseClose.setOnClickListener {
+            (activity as? MainActivity)?.onPurchaseClosedByUser()
             if (purchases.state.value.deletionRequested) purchases.cancelDeletion()
             dismiss()
         }
@@ -151,6 +152,7 @@ class LifetimePurchaseDialog : DialogFragment() {
     }
 
     override fun onCancel(dialog: DialogInterface) {
+        (activity as? MainActivity)?.onPurchaseClosedByUser()
         if (purchases.state.value.deletionRequested) purchases.cancelDeletion()
         super.onCancel(dialog)
     }

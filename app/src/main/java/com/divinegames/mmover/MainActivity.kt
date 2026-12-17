@@ -40,6 +40,7 @@ class MainActivity : BaseActivity() {
     internal lateinit var sessionTimer: SessionTimerController
         private set
     private var timerDialogVisible = false
+    private var returningFromPayment = false
     private var stealthDialog: StealthRewardDialog? = null
     private var renderingStealthSwitch = false
     private var backgroundDirty = false
@@ -175,6 +176,9 @@ class MainActivity : BaseActivity() {
             }
         }
         adsController.initialize()
+        returningFromPayment = savedInstanceState?.getBoolean(PaymentReturn.ACTION)
+            ?: (intent.action == PaymentReturn.ACTION)
+        adsController.setPaymentReturnVisible(returningFromPayment)
         logMem("before_bg_load")
         binding.movingBackground.loadBackgroundWithCallback {
             runOnUiThread {
@@ -584,6 +588,34 @@ class MainActivity : BaseActivity() {
 
         val shareIntent = Intent.createChooser(sendIntent, null)
         startActivity(shareIntent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.action == PaymentReturn.ACTION) {
+            returningFromPayment = true
+            adsController.setPaymentReturnVisible(true)
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean(PaymentReturn.ACTION, returningFromPayment)
+        super.onSaveInstanceState(outState)
+    }
+
+    override fun onResumeFragments() {
+        super.onResumeFragments()
+        // onResume already refreshes the locally saved invoice. Reuse the open
+        // dialog on warm return and restore it after Android reclaimed our process.
+        if (returningFromPayment && !isFinishing && !supportFragmentManager.isStateSaved &&
+            supportFragmentManager.findFragmentByTag(LifetimePurchaseDialog.TAG) == null) {
+            LifetimePurchaseDialog().showNow(supportFragmentManager, LifetimePurchaseDialog.TAG)
+        }
+    }
+
+    internal fun onPurchaseClosedByUser() {
+        returningFromPayment = false
+        adsController.setPaymentReturnVisible(false)
     }
 
     override fun onResume() {

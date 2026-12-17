@@ -154,6 +154,60 @@ class BannerRefreshControllerTest {
         assertEquals(listOf(0L, 60000L, 180000L), requests)
     }
 
+    private fun exhaustedStickySlot(): BannerRefreshController {
+        val banner = controller(sdk = true)
+        banner.resume(); clock.advance(0)
+        banner.failed(); clock.advance(60_000)
+        banner.failed(); clock.advance(120_000)
+        banner.failed()
+        assertEquals(listOf(0L, 60_000L, 180_000L), requests)
+        return banner
+    }
+
+    @Test fun exhaustedSlotGetsExactlyOneMoreRequestOnLongReturn() {
+        val banner = exhaustedStickySlot()
+        banner.pause(); clock.advance(240_000)
+        repeat(3) { banner.resume() }
+        clock.advance(0)
+        assertEquals(listOf(0L, 60_000L, 180_000L, 420_000L), requests)
+        banner.failed()
+        clock.advance(900_000)
+        banner.pause(); clock.advance(900_000); banner.resume(); clock.advance(900_000)
+        assertEquals(4, requests.size)
+    }
+
+    @Test fun exhaustedSlotRequiresBothExpiredBackoffAndFullMinuteAway() {
+        val banner = exhaustedStickySlot()
+        banner.pause(); clock.advance(239_999); banner.resume()
+        clock.advance(300_000)
+        banner.resume(); clock.advance(0)
+        banner.pause(); clock.advance(59_999); banner.resume(); clock.advance(0)
+        assertEquals(3, requests.size)
+        banner.pause(); clock.advance(60_000); banner.resume(); clock.advance(0)
+        assertEquals(4, requests.size)
+    }
+
+    @Test fun lateSdkSuccessStopsFinalRetryEvenAfterLongPause() {
+        val banner = exhaustedStickySlot()
+        banner.pause(); clock.advance(240_000)
+        banner.loaded(); banner.impression()
+        clock.advance(300_000); banner.resume(); clock.advance(300_000)
+        assertEquals(3, requests.size)
+    }
+
+    @Test fun finalRetryRechecksPaidAccessAndHonoursClose() {
+        val banner = exhaustedStickySlot()
+        banner.pause(); clock.advance(240_000); banner.resume()
+        allowed = false
+        clock.advance(0)
+        assertEquals(3, requests.size)
+        allowed = true
+        banner.pause(); clock.advance(60_000); banner.resume()
+        val stale = clock.tasks.last().action
+        banner.close(); clock.advance(0); stale()
+        assertEquals(3, requests.size)
+    }
+
     @Test fun onlyEmptySlotRetriesAndSuccessHandsOffToSdk() {
         val top = controller(sdk = true)
         val bottom = controller(sdk = true, state = BannerTimingState())

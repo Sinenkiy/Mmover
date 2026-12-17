@@ -155,6 +155,39 @@ class LifetimePurchasesTest {
         }
     }
 
+    @Test fun browserReturnRequiresASignedInProductionOrder() {
+        val f = Fixture()
+        f.store.record = f.store.record.copy(pendingInvoiceId = "1234")
+        assertFalse(f.repo().canReturnFromPayment)
+        f.store.record = f.store.record.copy(environment = "production", pendingInvoiceId = null,
+            idempotencyKey = "old-key-123456789")
+        assertFalse(f.repo("production").canReturnFromPayment)
+        f.store.record = f.store.record.copy(pendingInvoiceId = "1234")
+        val purchases = f.repo("production")
+        assertTrue(purchases.canReturnFromPayment)
+        assertFalse(purchases.state.value.owned)
+        assertNull(purchases.state.value.pendingPaymentUrl)
+        assertTrue(f.backend.createKeys.isEmpty())
+        f.store.record = f.store.record.copy(session = null)
+        assertFalse(f.repo("production").canReturnFromPayment)
+    }
+
+    @Test fun browserReturnAcceptsOnlyTheExactGatewayPathsOrExplicitFallback() {
+        val host = BuildConfig.PURCHASE_BASE_URL.removePrefix("https://")
+        assertTrue(PaymentReturn.accepts("https", host, "/payment/success"))
+        assertTrue(PaymentReturn.accepts("https", host, "/payment/fail"))
+        assertTrue(PaymentReturn.accepts("mmover", "payment", "/return"))
+        assertFalse(PaymentReturn.accepts("http", host, "/payment/success"))
+        for (invalid in listOf(null, "user@$host", "$host:8080", "$host.example.com", "payment")) {
+            assertFalse(PaymentReturn.accepts("https", invalid, "/payment/success"))
+        }
+        for (path in listOf(null, "/payment/success/", "/payment/%73uccess", "/robokassa/result", "/return")) {
+            assertFalse(PaymentReturn.accepts("https", host, path))
+        }
+        assertFalse(PaymentReturn.accepts("mmover", "payment", "/payment/success"))
+        assertFalse(PaymentReturn.accepts("mmover", host, "/return"))
+    }
+
     @Test fun testUiIsEnabledOnlyForTheTestEnvironment() {
         assertTrue(Fixture().repo("test").isTestEnvironment)
         assertFalse(Fixture().repo("production").isTestEnvironment)

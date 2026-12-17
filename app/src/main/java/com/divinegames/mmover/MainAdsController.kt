@@ -37,6 +37,8 @@ internal class MainAdsController(
     internal val requestPolicy = AdRequestPolicy()
     private var closed = false
     private var paidAccess = permanentAccess()
+    private var paymentReturnVisible = false
+    private val adsHidden get() = paidAccess || paymentReturnVisible
     private var resumed = false
     private var sdkStarted = false
     private var sdkReady = false
@@ -84,9 +86,9 @@ internal class MainAdsController(
 
     fun initialize() {
         if (!closed) requestPolicy.consentReady = true
-        if (paidAccess) { topContainer.visibility = View.GONE; bottomContainer.visibility = View.GONE }
+        if (adsHidden) { topContainer.visibility = View.GONE; bottomContainer.visibility = View.GONE }
     }
-    private fun allowed() = !closed && !paidAccess && !permanentAccess() && requestPolicy.isAllowed(true, false)
+    private fun allowed() = !closed && !adsHidden && !permanentAccess() && requestPolicy.isAllowed(true, false)
     private fun accepts(token: Int) = allowed() && requestPolicy.acceptsResult(token, true, false)
     private fun canRequest() = resumed && allowed() && !activity.isFinishing && !activity.isDestroyed
 
@@ -299,15 +301,28 @@ internal class MainAdsController(
 
     fun setPaidAccess(owned: Boolean) {
         if (closed || owned == paidAccess) return
+        val wasHidden = adsHidden
         paidAccess = owned
+        if (wasHidden != adsHidden) updateAdVisibility()
+    }
+
+    // Do not display ads on automatic return, including cancellation or delayed confirmation.
+    fun setPaymentReturnVisible(visible: Boolean) {
+        if (closed || paymentReturnVisible == visible) return
+        val wasHidden = adsHidden
+        paymentReturnVisible = visible
+        if (wasHidden != adsHidden) updateAdVisibility()
+    }
+
+    private fun updateAdVisibility() {
         requestPolicy.invalidate()
         releaseAds()
         // An initialization callback from the previous generation must never revive ads.
         sdkStarted = false; sdkReady = false; sdkFailed = false
-        topContainer.visibility = if (owned) View.GONE else View.VISIBLE
-        bottomContainer.visibility = if (owned) View.GONE else View.VISIBLE
+        topContainer.visibility = if (adsHidden) View.GONE else View.VISIBLE
+        bottomContainer.visibility = if (adsHidden) View.GONE else View.VISIBLE
         stateCallback?.invoke()
-        if (!owned) resumeAds()
+        if (!adsHidden) resumeAds()
     }
 
     private fun releaseAds() {

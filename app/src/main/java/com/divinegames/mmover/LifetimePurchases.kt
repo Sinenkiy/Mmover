@@ -67,6 +67,9 @@ internal class LifetimePurchases(
     ))
     val state: StateFlow<LifetimePurchaseState> = mutable
     val isTestEnvironment: Boolean get() = environment == "test"
+    val canReturnFromPayment: Boolean
+        get() = environment == "production" && journal.session != null &&
+            (journal.pendingInvoiceId != null || state.value.owned)
     private var generation = 0
     private var running = false
     private var foreground = false
